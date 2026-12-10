@@ -1,5 +1,6 @@
 # old official product photos used once for cropping; the site no longer uses them
 raw/
-# local preview settings for Claude
-.claude/
+# local Claude settings stay private, but the hand-over guide in .claude/skills/ is kept
+.claude/*
+!.claude/skills/
 __pycache__/
