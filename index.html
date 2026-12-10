@@ -71,11 +71,12 @@ h1 b{font-family:"Chakra Petch",sans-serif;color:var(--yel);font-weight:700}
 .combo{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px;display:grid;gap:8px}
 .combo.deck{border:2px solid var(--red)}
 .combo .ps{display:flex;gap:6px;flex-wrap:wrap}
-.combo .pt{width:56px;text-align:center;font:600 12px/1.2 "Chakra Petch","Noto Sans TC",sans-serif;color:var(--soft);position:relative}
-.combo .pt span{display:block;width:56px;height:56px;border-radius:10px;background:var(--chip);border:1px solid var(--line);margin-bottom:3px;overflow:hidden}
+.combo .pt em{display:block;font-style:normal;font-size:11px;opacity:.75}
+.combo .pt{width:72px;text-align:center;font:600 12px/1.2 "Chakra Petch","Noto Sans TC",sans-serif;color:var(--soft);position:relative}
+.combo .pt span{display:block;margin-inline:auto;width:56px;height:56px;border-radius:10px;background:var(--chip);border:1px solid var(--line);margin-bottom:3px;overflow:hidden}
 .combo .pt img{width:100%;height:100%;object-fit:contain}
 .combo .pt.miss span{border:2px dashed var(--red);opacity:.55}
-.combo .pt.miss::after{content:"缺";position:absolute;top:-6px;right:-4px;background:var(--red);color:#fff;font:700 12px/1 "Noto Sans TC",sans-serif;padding:3px 5px;border-radius:6px}
+.combo .pt.miss::after{content:"缺";position:absolute;top:-6px;right:2px;background:var(--red);color:#fff;font:700 12px/1 "Noto Sans TC",sans-serif;padding:3px 5px;border-radius:6px}
 .combo b{font-size:16px}
 .combo .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--soft)}
 .badge{display:inline-block;font:700 12px/1 "Noto Sans TC",sans-serif;padding:5px 8px;border-radius:999px;background:var(--line);color:var(--ink)}
@@ -412,6 +413,7 @@ body:not(.editing) .chipb{cursor:pointer}
 <div class="toast" id="toast" role="status"><span id="toastT"></span><button id="toastU" type="button">復原</button></div>
 
 <script src="data/parts.js"></script>
+<script src="data/names.js"></script>
 <script src="data/combos.js"></script>
 <script src="data/products.js"></script>
 <script>
@@ -588,7 +590,7 @@ function findPart(kind,name){
   if(kind==="blade")return parts.find(p=>p.kind==="blade"&&p.sub!=="紋章"&&p.sub!=="超越刃"&&p.name===name)||null;
   return parts.find(p=>p.kind===kind&&lc(p.name)===lc(name))||null;
 }
-const SLOT=[["blade","戰刃"],["chip","紋章"],["over","超越刃"],["assist","輔助"],["ratchet","固鎖"],["bit","軸心"]];
+const SLOT=[["blade","戰刃"],["chip","紋章"],["over","超越刃"],["assist","輔助戰刃"],["ratchet","固鎖"],["bit","軸心"]];
 // how much a result counts: placing higher at a bigger event counts more
 const PLACE={"冠軍":4,"亞軍":3,"季軍":2,"殿軍":1},GRADE={"G1":3,"G2":2,"G3":1.5};
 // merge identical builds from window.COMBOS into one entry with a total score
@@ -615,7 +617,11 @@ const canBuild=(e,own)=>e.req.every(r=>r.p&&own.has(pkey(r.p)));
 function partVal(p,blade){const g=p.kind+":"+lc(p.name);return Math.min(6,((POP[blade+"|"+g]||0)*2+(POP[g]||0)*.3)/10)+(TV[p.tier]||0)}
 const STYLEN={"攻擊":"攻擊型","耐久":"持久型","防禦":"防禦型","均衡":"均衡型"};
 const styleOf=list=>{const b=list.find(y=>y.k==="blade");return (b&&b.p&&b.p.style)||"均衡"};
-const titleOf=list=>{const chip=list.find(x=>x.k==="chip");return list.filter(x=>x.k!=="chip").map(x=>x.k==="blade"?(chip?chip.name:"")+x.name:x.k==="assist"?"輔助"+x.name:x.k==="over"?"超越"+x.name:x.name).join(" ")};
+// letter-coded parts are written out: 軸心 H（Hexa）
+const code=p=>p&&p.img&&(window.FULL||{})[p.img.slice(4,-5)];
+const nameOf=x=>code(x.p)?`${x.name}（${code(x.p)}）`:x.name;
+const titleOf=list=>{const chip=list.find(x=>x.k==="chip");
+  return list.filter(x=>x.k!=="chip").map(x=>x.k==="blade"?(chip?chip.name:"")+x.name:`${x.lab} ${nameOf(x)}`).join(" ＋ ")};
 // A 3-bey tournament deck. No part may repeat across the three (3on3 rule), so try every
 // set of up to three candidate builds that share no part and keep the strongest set.
 // Candidates: proven builds that can be made, plus auto builds (each owned blade with
@@ -631,9 +637,14 @@ function pickDeck(ready,own=owned,balanced=false,limit=80){
     const top=k=>mine(k).map(p=>({p,s:partVal(p,bl.name)})).sort((a,b)=>b.s-a.s).slice(0,3);
     const needA=bl.sub==="主戰刃"||bl.sub==="金屬刃";const as=needA?top("assist"):[null];
     if(needA&&!as.length)continue;
+    const bestOf=sub=>mine("blade").filter(p=>p.sub===sub).sort((a,b)=>(TV[b.tier]||0)-(TV[a.tier]||0))[0];
+    const chipP=needA?bestOf("紋章"):null,overP=bl.sub==="金屬刃"?bestOf("超越刃"):null;
+    if((needA&&!chipP)||(bl.sub==="金屬刃"&&!overP))continue;
     for(const r of top("ratchet"))for(const b of top("bit"))for(const a of as){
       const list=[{k:"blade",lab:"戰刃",name:bl.name,p:bl,have:true}];
-      if(a)list.push({k:"assist",lab:"輔助",name:a.p.name,p:a.p,have:true});
+      if(chipP)list.push({k:"chip",lab:"紋章",name:chipP.name,p:chipP,have:true});
+      if(overP)list.push({k:"over",lab:"超越刃",name:overP.name,p:overP,have:true});
+      if(a)list.push({k:"assist",lab:"輔助戰刃",name:a.p.name,p:a.p,have:true});
       list.push({k:"ratchet",lab:"固鎖",name:r.p.name,p:r.p,have:true},{k:"bit",lab:"軸心",name:b.p.name,p:b.p,have:true});
       cands.push({e:{auto:true},list,keys:list.map(y=>pkey(y.p)),v:(TV[bl.tier]||0)*4+r.s+b.s+(a?a.s:0)})}}
   cands.forEach(c=>c.st=styleOf(c.list));
@@ -649,7 +660,7 @@ function pickDeck(ready,own=owned,balanced=false,limit=80){
 }
 const deckValue=d=>d.reduce((s,c)=>s+c.v,0);
 function comboCard(e,list,cls){
-  const tiles=list.map(x=>`<div class="pt${x.have?"":" miss"}"><span>${x.p&&x.p.img?`<img src="${esc(x.p.img)}" alt="">`:""}</span>${esc(x.k==="over"||x.k==="assist"?x.lab+" "+x.name:x.name)}</div>`).join("");
+  const tiles=list.map(x=>`<div class="pt${x.have?"":" miss"}"><span>${x.p&&x.p.img?`<img src="${esc(x.p.img)}" alt="">`:""}</span><em>${esc(x.k==="blade"&&x.p&&x.p.sub?x.p.sub:x.lab)}</em>${esc(nameOf(x))}</div>`).join("");
   const st=`<span class="badge st">${STYLEN[styleOf(list)]||"均衡型"}</span>`;
   let meta="";
   if(e.auto)meta=`${st}<span class="badge auto">自動配裝</span><span>依天梯等級與比賽常用度從你的零件挑選</span>`;
@@ -865,7 +876,7 @@ let lastDeck=[];
 const deckText=()=>"我的戰鬥陀螺 X 比賽三顆\n"+lastDeck.map((d,i)=>`${i+1}. ${titleOf(d.list)}｜${STYLEN[d.st]||"均衡型"}${d.e.best?"｜"+d.e.best:d.e.auto?"":"｜玩家推薦"}`).join("\n")+"\n（三顆零件不重複，可直接上 3on3）";
 const loadImg=src=>new Promise(r=>{const im=new Image();im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src});
 async function deckPicture(){
-  const W=1080,RH=250,H=170+RH*lastDeck.length+70,c=document.createElement("canvas");c.width=W;c.height=H;
+  const W=1080,RH=300,H=170+RH*lastDeck.length+70,c=document.createElement("canvas");c.width=W;c.height=H;
   const g=c.getContext("2d");const F='"Noto Sans TC","Microsoft JhengHei",sans-serif';
   g.fillStyle="#2b2f3a";g.fillRect(0,0,W,H);
   g.fillStyle="#e5173f";g.fillRect(0,0,W,12);
@@ -880,8 +891,9 @@ async function deckPicture(){
       g.fillStyle="#f3f3f6";g.beginPath();g.roundRect(x,y+28,120,120,18);g.fill();
       if(im)g.drawImage(im,x+8,y+36,104,104);
       g.fillStyle="#c9ccd6";g.font=`600 22px ${F}`;g.textAlign="center";g.fillText(it.name,x+60,y+180);g.textAlign="left";x+=136}
-    g.fillStyle="#fff";g.font=`700 34px ${F}`;g.fillText(titleOf(d.list),Math.max(x+20,700)>W-60?140:x+20,y+80);
-    g.fillStyle="#ffd400";g.font=`700 26px ${F}`;g.fillText((STYLEN[d.st]||"均衡型")+(d.e.best?"・"+d.e.best:d.e.auto?"・自動配裝":"・玩家推薦"),x+20,y+130);
+    // full names are long, so they go under the pictures (squeezed to the card width if needed)
+    g.fillStyle="#fff";g.font=`700 30px ${F}`;g.fillText(titleOf(d.list),68,y+226,W-136);
+    g.fillStyle="#ffd400";g.font=`700 24px ${F}`;g.fillText((STYLEN[d.st]||"均衡型")+(d.e.best?"・"+d.e.best:d.e.auto?"・自動配裝":"・玩家推薦"),68,y+260);
   }
   g.fillStyle="#9aa0ab";g.font=`500 22px ${F}`;g.fillText("陀螺零件天梯",56,H-30);
   return c;
@@ -923,7 +935,7 @@ function boxesWith(p){const m=new Map();
   return [...m.values()].sort((a,b)=>(a.random?1:0)-(b.random?1:0)||regular(a.code)-regular(b.code)||(a.price?0:1)-(b.price?0:1)||a.price-b.price||a.code.localeCompare(b.code,"en",{numeric:true}))}
 const boxInfo=pr=>[pr.random?"隨機包，不一定抽中":"",pr.price?"NT$ "+pr.price:""].filter(Boolean).join("・");
 const link=(x,withTier)=>`<button type="button" class="plink" data-go="${esc(pkey(x))}">${esc(x.name)}</button>${withTier?`<span class="pt2">(${esc(x.tier)}級)</span>`:""}`;
-const SLOTLAB={blade:"戰刃",assist:"輔助",ratchet:"固鎖",bit:"軸心"};
+const SLOTLAB={blade:"戰刃",assist:"輔助戰刃",ratchet:"固鎖",bit:"軸心"};
 function openInfo(p){
   const key=prodKeyOf(p),base=baseOf(p),found=beysWith(key);
   const rows=[["分類",`${KINDS[p.kind][0]} ${KINDS[p.kind][1]}${p.sub?`・CX ${p.sub}`:""}`]];
