@@ -17,7 +17,8 @@ Parts are written as the photo paths the web page uses, e.g. "blade/WzRd", "ratc
 
 Run:  python tools/fetch_products.py <project folder> <cache folder>
 """
-import sys, os, re, json, time, html as H, urllib.request
+import sys, os, re, io, json, time, hashlib, html as H, urllib.request
+from PIL import Image
 
 ROOT, CACHE = sys.argv[1], sys.argv[2]
 UA = {"User-Agent": "Mozilla/5.0"}
@@ -132,6 +133,31 @@ def merge(*lists):
     return out
 
 
+def photo(url):
+    """Save one bey photo as img/bey/<hash of its address>.webp (160 px); return that path, or "" if it fails.
+    The name follows the address, so a replaced photo is downloaded again."""
+    out = "img/bey/" + hashlib.md5(url.encode()).hexdigest()[:12] + ".webp"
+    full = os.path.join(ROOT, out)
+    if os.path.exists(full):
+        return out
+    try:
+        data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read()
+        im = Image.open(io.BytesIO(data)).convert("RGBA")
+        bb = im.getbbox()
+        if bb:
+            im = im.crop(bb)
+        im.thumbnail((160, 160), Image.LANCZOS)
+        sq = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+        sq.paste(im, ((160 - im.width) // 2, (160 - im.height) // 2))
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        sq.save(full, "WEBP", quality=82)
+        time.sleep(0.1)
+        return out
+    except Exception as e:
+        print("photo failed", url, e)
+        return ""
+
+
 def main():
     os.makedirs(CACHE, exist_ok=True)
     listing = get("https://beybladehub.app/parts/combos", os.path.join(CACHE, "_list.html"))
@@ -142,6 +168,11 @@ def main():
         nm = re.search(r'truncate">(.*?)</div>', m.group(2))
         tags = [text(t) for t in re.findall(r"<span class=\"text-\[9px\][^\"]*\">(.*?)</span>", m.group(2))]
         cards.append((m.group(1), text(nm.group(1)) if nm else m.group(1), tags))
+    thumbs = {}
+    for m in re.finditer(r'data-combo-id="([^"]+)"(.*?)(?=data-combo-id=|$)', listing, re.S):
+        im = re.search(r'<img[^>]*src="([^"]+)"', m.group(2))
+        if im:
+            thumbs.setdefault(m.group(1), H.unescape(im.group(1)))
     products = []
     for pid, cname, tags in cards:
         s = get("https://beybladehub.app/parts/combos/" + pid, os.path.join(CACHE, pid + ".html"))
@@ -150,19 +181,26 @@ def main():
         beys, random = [], False
         box = section(s, "套組內容", ["← 回完整陀螺列表", "規格速覽"])
         rnd = section(s, "包含款式", ["← 回完整陀螺列表", "規格速覽"])
+        # picture of each bey in a set / booster: alt text -> address (the two can be in either order)
+        pics = {}
+        for tag in re.findall(r"<img[^>]*>", box or rnd):
+            a, u = re.search(r'alt="([^"]+)"', tag), re.search(r'src="([^"]+)"', tag)
+            if a and u:
+                pics.setdefault(a.group(1), u.group(1))
         if box:
             for m in re.finditer(r'alt="([^"]+)".*?<div[^>]*>((?:\s*<a [^>]*href="/parts/[^"]+"[^>]*>.*?</a>)+)\s*</div>', box, re.S):
                 nm = H.unescape(m.group(1))
                 ks = merge(anchors(m.group(2)), bey_from_name(nm))
                 if ks:
-                    beys.append({"name": nm, "parts": ks})
+                    beys.append({"name": nm, "parts": ks, "url": pics.get(m.group(1), "")})
         elif rnd:
             random = True
             for alt in re.findall(r'alt="([^"]+)"', rnd):
+                url = pics.get(alt, "")
                 alt = H.unescape(alt)
                 ks = bey_from_name(alt)
                 if ks:
-                    beys.append({"name": alt, "parts": ks})
+                    beys.append({"name": alt, "parts": ks, "url": url})
         else:
             spec = []
             b = blade_key(rows.get("上蓋", "")) if rows.get("上蓋") else None
@@ -183,6 +221,9 @@ def main():
         # Taiwan suggested price, e.g. 台灣 ... NT$ 295 (0 when the page has none)
         pm = re.search(r"台灣</[^>]+>\s*(?:<[^>]+>\s*)*NT\$\s*(?:<!-- -->)?\s*(?:<[^>]+>\s*)*([\d,]+)", s)
         price = int(pm.group(1).replace(",", "")) if pm else 0
+        for b in beys:
+            url = b.pop("url", "") or thumbs.get(pid, "")
+            b["img"] = photo(H.unescape(url)) if url else ""
         if beys:
             products.append({"id": pid, "code": code, "name": cname, "tag": next((t for t in tags if t != code), ""),
                              "random": random, "price": price, "beys": beys})
