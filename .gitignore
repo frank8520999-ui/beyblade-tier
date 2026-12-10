@@ -1,0 +1,5 @@
+# old official product photos used once for cropping; the site no longer uses them
+raw/
+# local preview settings for Claude
+.claude/
+__pycache__/
