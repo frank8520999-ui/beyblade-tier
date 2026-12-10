@@ -22,6 +22,7 @@ from PIL import Image
 
 ROOT, CACHE = sys.argv[1], sys.argv[2]
 UA = {"User-Agent": "Mozilla/5.0"}
+CELL, COLS = 128, 18                                  # size of one photo and photos per row in img/bey.webp
 PARTS = json.load(open(os.path.join(ROOT, "data/parts.json"), encoding="utf-8"))
 KEY = lambda p: p["img"][4:-5]                       # img/blade/WzRd.webp -> blade/WzRd
 BLADE_BY_NAME = {p["name"]: KEY(p) for p in PARTS if p["kind"] == "blade" and p["sub"] not in ("紋章", "超越刃")}
@@ -134,11 +135,9 @@ def merge(*lists):
 
 
 def photo(url):
-    """Save one bey photo as img/bey/<hash of its address>.webp (160 px); return that path, or "" if it fails.
-    The name follows the address, so a replaced photo is downloaded again."""
-    out = "img/bey/" + hashlib.md5(url.encode()).hexdigest()[:12] + ".webp"
-    full = os.path.join(ROOT, out)
-    if os.path.exists(full):
+    """Download one bey photo into the cache as a 128 px square; return that file, or "" if it fails."""
+    out = os.path.join(CACHE, "bey_" + hashlib.md5(url.encode()).hexdigest()[:12] + ".png")
+    if os.path.exists(out):
         return out
     try:
         data = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30).read()
@@ -146,16 +145,25 @@ def photo(url):
         bb = im.getbbox()
         if bb:
             im = im.crop(bb)
-        im.thumbnail((160, 160), Image.LANCZOS)
-        sq = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
-        sq.paste(im, ((160 - im.width) // 2, (160 - im.height) // 2))
-        os.makedirs(os.path.dirname(full), exist_ok=True)
-        sq.save(full, "WEBP", quality=82)
+        im.thumbnail((CELL, CELL), Image.LANCZOS)
+        sq = Image.new("RGBA", (CELL, CELL), (0, 0, 0, 0))
+        sq.paste(im, ((CELL - im.width) // 2, (CELL - im.height) // 2))
+        sq.save(out)
         time.sleep(0.1)
         return out
     except Exception as e:
         print("photo failed", url, e)
         return ""
+
+
+def sheet(files):
+    """Put all bey photos into one picture (img/bey.webp); the page cuts out the square it needs."""
+    rows = (len(files) + COLS - 1) // COLS
+    big = Image.new("RGBA", (COLS * CELL, rows * CELL), (0, 0, 0, 0))
+    for i, f in enumerate(files):
+        big.paste(Image.open(f), ((i % COLS) * CELL, (i // COLS) * CELL))
+    big.save(os.path.join(ROOT, "img/bey.webp"), "WEBP", quality=80)
+    return rows
 
 
 def main():
@@ -173,7 +181,7 @@ def main():
         im = re.search(r'<img[^>]*src="([^"]+)"', m.group(2))
         if im:
             thumbs.setdefault(m.group(1), H.unescape(im.group(1)))
-    products = []
+    products, files = [], []
     for pid, cname, tags in cards:
         s = get("https://beybladehub.app/parts/combos/" + pid, os.path.join(CACHE, pid + ".html"))
         rows = {text(a): text(b) for a, b in re.findall(r'<th scope="row"[^>]*>(.*?)</th><td[^>]*>(.*?)</td>', s)}
@@ -223,11 +231,17 @@ def main():
         price = int(pm.group(1).replace(",", "")) if pm else 0
         for b in beys:
             url = b.pop("url", "") or thumbs.get(pid, "")
-            b["img"] = photo(H.unescape(url)) if url else ""
+            f = photo(H.unescape(url)) if url else ""
+            if f:
+                if f not in files:
+                    files.append(f)
+                b["pic"] = files.index(f)                  # which square of img/bey.webp
         if beys:
             products.append({"id": pid, "code": code, "name": cname, "tag": next((t for t in tags if t != code), ""),
                              "random": random, "price": price, "beys": beys})
+    rows = sheet(files)
     with open(os.path.join(ROOT, "data/products.js"), "w", encoding="utf-8") as f:
+        f.write("window.BEYSHEET={\"cols\":%d,\"rows\":%d};\n" % (COLS, rows))
         f.write("window.PRODUCTS=" + json.dumps(products, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(len(cards), "products listed,", len(products), "with parts")
 

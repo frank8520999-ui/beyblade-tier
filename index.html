@@ -143,7 +143,8 @@ h1 b{font-family:"Chakra Petch",sans-serif;color:var(--yel);font-weight:700}
 .bx{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;border-top:1px solid var(--line);cursor:pointer;font-size:14px}
 .bx:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
 .bx input{width:22px;height:22px;accent-color:#1fbf6a;flex:none;margin:0}
-.bx img{width:48px;height:48px;object-fit:contain;flex:none}
+.bp{display:block;width:100%;height:100%;background:url(img/bey.webp) no-repeat}
+.bx img,.bx .bp{width:48px;height:48px;object-fit:contain;flex:none}
 .bx>div{min-width:0}
 .bx span{display:block}
 .bx em{display:block;font-style:normal;color:var(--soft);font-size:12px;font-family:"Chakra Petch",sans-serif}
@@ -697,9 +698,12 @@ function setBey(id,on){
 }
 let pLine="all",pOnly=false;
 // each bey has its own photo (colour variants show their own colours); fall back to the blade's photo
-const beyPic=b=>{if(b.img)return b.img;const x=b.parts.map(byImg).find(y=>y&&y.kind!=="ratchet"&&y.kind!=="bit");return x?x.img:""};
-const picTag=src=>src?`<img src="${esc(src)}" alt="" loading="lazy">`:"";
-const pIcon=p=>picTag(beyPic(p.beys[0]));
+const SH=window.BEYSHEET;
+const beyPic=b=>{
+  if(SH&&b.pic!=null){const c=b.pic%SH.cols,r=Math.floor(b.pic/SH.cols);
+    return `<i class="bp" style="background-size:${SH.cols*100}% ${SH.rows*100}%;background-position:${c*100/(SH.cols-1)}% ${r*100/Math.max(1,SH.rows-1)}%"></i>`}
+  const x=b.parts.map(byImg).find(y=>y&&y.kind!=="ratchet"&&y.kind!=="bit");return x?`<img src="${esc(x.img)}" alt="" loading="lazy">`:""};
+const pIcon=p=>beyPic(p.beys[0]);
 const beyParts=b=>b.parts.map(k=>{const x=byImg(k);return x?x.name:""}).filter(Boolean).join(" ");
 function renderProducts(){
   const q=norm($("pq").value);
@@ -714,7 +718,7 @@ function renderProducts(){
     const sub=p.random?"隨機包・勾你抽到的款式":p.beys.length>1?`套組・內含 ${p.beys.length} 顆`:p.tag;
     const rows=p.beys.map((b,j)=>{const id=p.id+"#"+j;const known=b.parts.some(byImg);
       const label=p.beys.length===1?"我有這顆":beyLabel(b);
-      return `<label class="bx${known?"":" na"}"><input type="checkbox" data-id="${esc(id)}"${hasBey(id)?" checked":""}${known?"":" disabled"}>${p.beys.length>1?picTag(beyPic(b)):""}<div><span>${esc(label)}</span><em>${esc(known?beyParts(b):"不在排行榜")}</em></div></label>`}).join("");
+      return `<label class="bx${known?"":" na"}"><input type="checkbox" data-id="${esc(id)}"${hasBey(id)?" checked":""}${known?"":" disabled"}>${p.beys.length>1?beyPic(b):""}<div><span>${esc(label)}</span><em>${esc(known?beyParts(b):"不在排行榜")}</em></div></label>`}).join("");
     return `<div class="pc${on?" on":""}"><div class="pch"><span>${pIcon(p)}</span><div><b>${esc(p.code)} ${esc(p.label)}</b><small>${esc(sub)}</small></div></div>${rows}</div>`}).join("")
     ||'<div class="emptybox">找不到符合的陀螺，換個型號或名稱試試。</div>';
 }
