@@ -166,6 +166,33 @@ def sheet(files):
     return rows
 
 
+# Sets whose source page only describes part of the box, filled in by hand.
+# CX-20: three beys plus spare parts (checked against Japanese release write-ups, 2026-12).
+IMG_HOST = "https://img.beybladehub.app/"
+EXTRA_BEYS = {
+    # UX-10: only Knight Mail 3-85BS is a fixed bey; the rest are loose parts
+    "UX-10": [
+        {"name": "備用零件：翼龍神翼、暴龍霸擊、惡魔戰鎚、固鎖與軸心", "extra": True,
+         "url": IMG_HOST + "blades-db/PtSw.webp",
+         "parts": ["blade/PtSw", "blade/TyBt", "blade/HlHm", "ratchet/7-70", "ratchet/1-60", "bit/P", "bit/B", "bit/RA", "bit/R", "bit/MN"]},
+    ],
+    "CX-20": [
+        {"name": "鮫鯊狂鱗 1-70LR（橘色版）", "parts": ["blade/ShSc", "ratchet/1-70", "bit/LR"],
+         "url": IMG_HOST + "blades-color/ShSc-cx20-orange-v2.webp"},
+        {"name": "魔導神杖 8-80HN（金屬藍）", "parts": ["blade/WzRd", "ratchet/8-80", "bit/HN"],
+         "url": IMG_HOST + "blades-color/WzRd-cx20-blue-v2.webp"},
+        {"name": "備用零件：惡魔紅鐮 2.0、UF、K、LO", "parts": ["blade/HlSc2", "bit/UF", "bit/K", "bit/LO"],
+         "url": IMG_HOST + "blades-db/HlSc2-v2.webp", "extra": True},
+    ],
+}
+
+# name of the fixed bey in those sets (their source page names it after the whole box)
+FIRST_NAME = {"CX-20": "鳳凰武力 WH M-65MT", "UX-10": "騎士圓甲 3-85BS"}
+
+# the page for UX-10 gave the wrong ratchet / bit (it read the "U" of "customize set U" as a bit)
+FIRST_PARTS = {"UX-10": ["blade/KnMl", "ratchet/3-85", "bit/BS"]}
+
+
 def main():
     os.makedirs(CACHE, exist_ok=True)
     listing = get("https://beybladehub.app/parts/combos", os.path.join(CACHE, "_list.html"))
@@ -229,6 +256,11 @@ def main():
         # Taiwan suggested price, e.g. 台灣 ... NT$ 295 (0 when the page has none)
         pm = re.search(r"台灣</[^>]+>\s*(?:<[^>]+>\s*)*NT\$\s*(?:<!-- -->)?\s*(?:<[^>]+>\s*)*([\d,]+)", s)
         price = int(pm.group(1).replace(",", "")) if pm else 0
+        if pid in EXTRA_BEYS:
+            beys[0]["name"] = FIRST_NAME[pid]
+            beys[0]["parts"] = FIRST_PARTS.get(pid, beys[0]["parts"])
+            beys[0]["url"] = thumbs.get(pid, "")
+            beys += [dict(b) for b in EXTRA_BEYS[pid]]
         for b in beys:
             url = b.pop("url", "") or thumbs.get(pid, "")
             f = photo(H.unescape(url)) if url else ""
