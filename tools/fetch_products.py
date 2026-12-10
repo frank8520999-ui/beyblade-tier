@@ -194,6 +194,12 @@ FIRST_PARTS = {"UX-10": ["blade/KnMl", "ratchet/3-85", "bit/BS"]}
 # pages that list only the ratchet and bit although the box has a ranked blade
 MISSING_PARTS = {"UX-00-bxg19": ["blade/HlHm"]}      # FC Barcelona set: Hells Hammer
 
+# collab series, so people can search by "漫威", "星際大戰" and so on
+SERIES = {"漫威 Marvel": ["BXA-03", "BXA-04", "BXG-29", "BXG-30"],
+          "星際大戰 Star Wars": ["BXA-05", "BXA-06", "BXG-33", "BXG-34"],
+          "變形金剛 Transformers": ["BXG-36", "BXG-37"],
+          "侏羅紀世界 Jurassic World": ["BXG-40", "BXG-41"]}
+
 
 def main():
     os.makedirs(CACHE, exist_ok=True)
@@ -230,6 +236,15 @@ def main():
                 ks = merge(anchors(m.group(2)), bey_from_name(nm))
                 if ks:
                     beys.append({"name": nm, "parts": ks, "url": pics.get(m.group(1), "")})
+            if not beys:
+                # some collab sets have no photo per bey: read each name and its part links instead
+                for chunk in re.split(r'<div class="text-sm text-gray-100 font-medium[^"]*">', box)[1:]:
+                    nm = text(chunk.split("</div>")[0])
+                    ks = merge(anchors(chunk), bey_from_name(nm))
+                    if ks:
+                        # url None = the page shows the ranked blade's photo; "" = use the box photo
+                        ranked = any(k.startswith("blade/") and k.lower() in LOWER for k in ks)
+                        beys.append({"name": nm, "parts": ks, "url": None if ranked else ""})
         elif rnd:
             random = True
             for alt in re.findall(r'alt="([^"]+)"', rnd):
@@ -266,7 +281,9 @@ def main():
         if pid in MISSING_PARTS and beys:
             beys[0]["parts"] = MISSING_PARTS[pid] + [k for k in beys[0]["parts"] if k not in MISSING_PARTS[pid]]
         for b in beys:
-            url = b.pop("url", "") or thumbs.get(pid, "")
+            url = b.pop("url", "")
+            if url == "":
+                url = thumbs.get(pid, "")
             f = photo(H.unescape(url)) if url else ""
             if f:
                 if f not in files:
@@ -274,6 +291,7 @@ def main():
                 b["pic"] = files.index(f)                  # which square of img/bey.webp
         if beys:
             products.append({"id": pid, "code": code, "name": cname, "tag": next((t for t in tags if t != code), ""),
+                             "series": next((n for n, ids in SERIES.items() if pid in ids), ""),
                              "random": random, "price": price, "beys": beys})
     rows = sheet(files)
     with open(os.path.join(ROOT, "data/products.js"), "w", encoding="utf-8") as f:

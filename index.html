@@ -710,16 +710,17 @@ function renderProducts(){
   const rank=p=>{const c=norm(p.code);return !q?0:c===q?0:c.startsWith(q)?1:norm(p.label).startsWith(q)?2:3};
   const order={BX:0,UX:1,CX:2,lim:3};
   const list=PRODS.filter(p=>(pLine==="all"||lineOf(p)===pLine)
-      &&(!q||norm(p.code+" "+p.name+" "+p.tag+" "+p.beys.map(b=>b.name).join(" ")).includes(q))
+      &&(!q||norm(p.code+" "+p.name+" "+p.tag+" "+(p.series||"")+" "+p.beys.map(b=>b.name).join(" ")).includes(q))
       &&(!pOnly||p.beys.some((b,j)=>hasBey(p.id+"#"+j))))
     .map((p,i)=>({p,i,r:rank(p)})).sort((a,b)=>a.r-b.r||order[lineOf(a.p)]-order[lineOf(b.p)]||a.p.code.localeCompare(b.p.code,"en",{numeric:true})||a.i-b.i).map(x=>x.p);
   $("plist").innerHTML=list.map(p=>{
     const on=p.beys.some((b,j)=>hasBey(p.id+"#"+j));
     const sub=p.random?"隨機包・勾你抽到的款式":p.beys.length>1?`套組・內含 ${p.beys.filter(b=>!b.extra).length} 顆${p.beys.some(b=>b.extra)?"＋備用零件":""}`:p.tag;
+    const head=(p.series?p.series.split(" ")[0]+"聯名・":"")+sub;
     const rows=p.beys.map((b,j)=>{const id=p.id+"#"+j;const known=b.parts.some(byImg);
       const label=p.beys.length===1?"我有這顆":beyLabel(b);
       return `<label class="bx${known?"":" na"}"><input type="checkbox" data-id="${esc(id)}"${hasBey(id)?" checked":""}${known?"":" disabled"}>${p.beys.length>1?beyPic(b):""}<div><span>${esc(label)}</span><em>${esc(known?beyParts(b):"不在排行榜")}</em></div></label>`}).join("");
-    return `<div class="pc${on?" on":""}"><div class="pch"><span>${pIcon(p)}</span><div><b>${esc(p.code)} ${esc(p.label)}</b><small>${esc(sub)}</small></div></div>${rows}</div>`}).join("")
+    return `<div class="pc${on?" on":""}"><div class="pch"><span>${pIcon(p)}</span><div><b>${esc(p.code)} ${esc(p.label)}</b><small>${esc(head)}</small></div></div>${rows}</div>`}).join("")
     ||'<div class="emptybox">找不到符合的陀螺，換個型號或名稱試試。</div>';
 }
 function renderBeyCount(){$("bN").textContent=`已勾 ${mybeys.length} 顆`}
