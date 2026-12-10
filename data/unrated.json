@@ -1,0 +1,290 @@
+[
+ {
+  "key": "bit/LP",
+  "name": "LP",
+  "code": "",
+  "sub": "",
+  "style": "均衡",
+  "weight": "",
+  "src": "bits/LP.webp"
+ },
+ {
+  "key": "bit/MO",
+  "name": "MO",
+  "code": "",
+  "sub": "",
+  "style": "耐久",
+  "weight": "",
+  "src": "bits/MO.webp"
+ },
+ {
+  "key": "blade/DgSt",
+  "name": "暴風龍騎士",
+  "code": "BXG-22",
+  "sub": "",
+  "style": "攻擊",
+  "weight": "25.6g",
+  "src": "blades-db/DgSt.webp"
+ },
+ {
+  "key": "blade/V2",
+  "name": "勝利戰神",
+  "code": "BXG-00",
+  "sub": "",
+  "style": "攻擊",
+  "weight": "33.2g",
+  "src": "blades-db/V2.webp"
+ },
+ {
+  "key": "blade/DrSp",
+  "name": "烈焰飛鳳S",
+  "code": "BXG-01",
+  "sub": "",
+  "style": "均衡",
+  "weight": "",
+  "src": "blades-db/DrSp.webp"
+ },
+ {
+  "key": "blade/DrSl",
+  "name": "銀牙烈虎S",
+  "code": "BXG-04",
+  "sub": "",
+  "style": "均衡",
+  "weight": "28.5g",
+  "src": "blades-db/DrSl.webp"
+ },
+ {
+  "key": "blade/DrSh",
+  "name": "堅甲戰龜S",
+  "code": "BXG-11",
+  "sub": "",
+  "style": "防禦",
+  "weight": "28.2g",
+  "src": "blades-db/DrSh.webp"
+ },
+ {
+  "key": "blade/XnXc",
+  "name": "神力聖劍",
+  "code": "BXG-13",
+  "sub": "",
+  "style": "攻擊",
+  "weight": "30.8g",
+  "src": "blades-db/XnXc.webp"
+ },
+ {
+  "key": "blade/RkLn",
+  "name": "巨岩雄獅",
+  "code": "BXG-20",
+  "sub": "",
+  "style": "防禦",
+  "weight": "29.7g",
+  "src": "blades-db/RkLn.webp"
+ },
+ {
+  "key": "blade/Trex",
+  "name": "暴龍",
+  "code": "BXG-40",
+  "sub": "",
+  "style": "攻擊",
+  "weight": "37.26g",
+  "src": "blades-db/Trex.webp"
+ },
+ {
+  "key": "blade/Spno",
+  "name": "棘龍",
+  "code": "BXG-41",
+  "sub": "",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-db/Spno.webp"
+ },
+ {
+  "key": "blade/chip-Hl",
+  "name": "惡魔",
+  "code": "CX-05",
+  "sub": "紋章",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-cx/chip-Hl.webp"
+ },
+ {
+  "key": "blade/chip-Dr",
+  "name": "蒼龍",
+  "code": "CX-01",
+  "sub": "紋章",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-cx/chip-Dr.webp"
+ },
+ {
+  "key": "blade/chip-Pr",
+  "name": "英仙",
+  "code": "CX-03",
+  "sub": "紋章",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-cx/chip-Pr.webp"
+ },
+ {
+  "key": "blade/chip-Bh",
+  "name": "龍王",
+  "code": "CX-13",
+  "sub": "紋章",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-cx/chip-Bh.webp"
+ },
+ {
+  "key": "bit/MT",
+  "name": "MT",
+  "code": "",
+  "sub": "",
+  "style": "均衡",
+  "weight": "",
+  "src": "bits/MT.webp"
+ },
+ {
+  "key": "blade/chip-Ph-cx20",
+  "name": "鳳凰",
+  "code": "CX-20",
+  "sub": "紋章",
+  "style": "均衡",
+  "weight": "",
+  "src": "blades-cx/chip-Ph-cx20.webp"
+ },
+ {
+  "key": "blade/chip-Eva01",
+  "name": "EVA 初號機",
+  "code": "CX-00",
+  "sub": "紋章",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-cx/chip-Ev-02.webp"
+ },
+ {
+  "key": "blade/chip-Eva00",
+  "name": "EVA 零號機",
+  "code": "CX-00",
+  "sub": "紋章",
+  "style": "耐久",
+  "weight": "",
+  "src": "blades-cx/chip-Ev-01.webp"
+ },
+ {
+  "key": "blade/chip-Eva02",
+  "name": "EVA 2 號機",
+  "code": "CX-00",
+  "sub": "紋章",
+  "style": "均衡",
+  "weight": "",
+  "src": "blades-cx/chip-Eva02.webp"
+ },
+ {
+  "key": "blade/chip-Pg",
+  "name": "天馬",
+  "code": "CX-07",
+  "sub": "紋章",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-cx/chip-Pg.webp"
+ },
+ {
+  "key": "blade/chip-Wz",
+  "name": "魔導",
+  "code": "CX-02",
+  "sub": "紋章",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-cx/chip-Wz.webp"
+ },
+ {
+  "key": "blade/chip-Dk",
+  "name": "龍神",
+  "code": "CX-00",
+  "sub": "紋章",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-cx/chip-Dk.webp"
+ },
+ {
+  "key": "blade/chip-Ho",
+  "name": "黃蜂",
+  "code": "CX-00",
+  "sub": "紋章",
+  "style": "均衡",
+  "weight": "",
+  "src": "blades-cx/chip-Ho.webp"
+ },
+ {
+  "key": "blade/main-Ft",
+  "name": "要塞",
+  "code": "CX-00",
+  "sub": "主戰刃",
+  "style": "均衡",
+  "weight": "",
+  "src": "blades-cx/main-Ft.webp"
+ },
+ {
+  "key": "blade/chip-Kr",
+  "name": "海妖",
+  "code": "CX-00",
+  "sub": "紋章",
+  "style": "耐久",
+  "weight": "",
+  "src": "blades-cx/chip-Kr.webp"
+ },
+ {
+  "key": "blade/main-Wg",
+  "name": "里格爾",
+  "code": "CX-00",
+  "sub": "主戰刃",
+  "style": "耐久",
+  "weight": "",
+  "src": "blades-cx/main-Wg.webp"
+ },
+ {
+  "key": "blade/chip-Bk",
+  "name": "巴克斯",
+  "code": "CX-00",
+  "sub": "紋章",
+  "style": "防禦",
+  "weight": "",
+  "src": "blades-cx/chip-Bk.webp"
+ },
+ {
+  "key": "blade/main-An",
+  "name": "鹿角",
+  "code": "CX-00",
+  "sub": "主戰刃",
+  "style": "防禦",
+  "weight": "",
+  "src": "blades-cx/main-An.webp"
+ },
+ {
+  "key": "blade/chip-Kd",
+  "name": "基德",
+  "code": "CX-00",
+  "sub": "紋章",
+  "style": "均衡",
+  "weight": "",
+  "src": "blades-cx/chip-Kd.webp"
+ },
+ {
+  "key": "blade/chip-Ln",
+  "name": "雄獅",
+  "code": "CX-00",
+  "sub": "紋章",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-cx/chip-Ln.webp"
+ },
+ {
+  "key": "blade/chip-Rg",
+  "name": "邪神",
+  "code": "CX-15",
+  "sub": "紋章",
+  "style": "攻擊",
+  "weight": "",
+  "src": "blades-cx/chip-Rg.webp"
+ }
+]

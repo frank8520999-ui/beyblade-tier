@@ -281,6 +281,10 @@ def main():
         if pid in MISSING_PARTS and beys:
             beys[0]["parts"] = MISSING_PARTS[pid] + [k for k in beys[0]["parts"] if k not in MISSING_PARTS[pid]]
         for b in beys:
+            # "HOp" is assist H plus bit Op (ratchet built in); the page links spell it differently
+            if "bit/HOp" in b["parts"]:
+                b["parts"] = [k for k in b["parts"] if k not in ("bit/HOp", "ratchet/Op")]
+                b["parts"] += [k for k in ("assist/assist-H", "bit/Op") if k not in b["parts"]]
             url = b.pop("url", "")
             if url == "":
                 url = thumbs.get(pid, "")

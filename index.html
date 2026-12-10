@@ -215,6 +215,8 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
 .toast button{background:none;border:0;color:var(--yel);font-weight:700;cursor:pointer;min-height:32px}
 @media(max-width:600px){.row{grid-template-columns:52px minmax(0,1fr)}.lab{font-size:22px}.lab small{display:none}.chipb{width:calc(50% - 4px)}.top svg.x{width:200px;height:200px;right:-90px;top:-90px;opacity:.5}.f2{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+.ch h2,.ch b{white-space:nowrap}
+@media (min-width:700px){.ch h2{font-size:clamp(18px,1.9vw,30px)}}
 </style>
 </head>
 <body>
@@ -379,6 +381,11 @@ const withIds=a=>a.map(p=>({sub:"",...p,id:"p"+(uid++)}));
 let parts;
 try{const raw=localStorage.getItem(KEY)||localStorage.getItem(OLDKEY);parts=raw?withIds(JSON.parse(raw)):withIds(SAMPLE)}catch(e){parts=withIds(SAMPLE)}
 parts.forEach(p=>{p.tier=normTier(p.tier)});
+// parts no tier list has rated yet: parked in D and labelled, until the visitor drags them elsewhere
+const UNRATED=new Set((window.PARTS||[]).filter(p=>p.unrated).map(p=>p.img));
+const unrated=p=>p.tier==="D"&&UNRATED.has(p.img);
+// a ranking saved earlier in this browser does not have them yet
+withIds(SAMPLE.filter(p=>UNRATED.has(p.img)&&!parts.some(x=>x.img===p.img))).forEach(p=>parts.push(p));
 let hist=[];
 const TABORDER=["blade","ratchet","assist","bit"];
 const F={kind:"home",sub:"all",rec:"all",style:"all",q:""};
@@ -412,7 +419,7 @@ function renderHome(){
 const subOk=p=>F.sub==="all"||(F.sub===""?!p.sub:("cx:"+p.sub)===F.sub);
 const match=p=>(F.rec==="all"||p.rec===F.rec)&&(F.kind!=="blade"||(subOk(p)&&(F.style==="all"||p.style===F.style)))&&(!F.q||norm(p.name+" "+p.code).includes(F.q)||norm(p.code).includes(F.q)||norm(p.name).includes(F.q)||norm(p.sub).includes(F.q));
 const korder=Object.keys(KINDS);
-const chip=p=>{const k=KINDS[p.kind]||KINDS.blade,r=RECS[p.rec]||RECS.maybe;const sub=[p.code,p.sub,p.kind==="blade"?p.style:k[0]].filter(Boolean).join(" · ");
+const chip=p=>{const k=KINDS[p.kind]||KINDS.blade,r=RECS[p.rec]||RECS.maybe;const sub=[unrated(p)?"未評級":"",p.code,p.sub,p.kind==="blade"?p.style:k[0]].filter(Boolean).join(" · ");
 const ico=p.img?`<span class="ico pic"><img src="${esc(p.img)}" alt="" loading="lazy" draggable="false"></span>`:`<span class="ico" style="background:${k[2]}">${esc(k[1][0])}</span>`;
 return `<button type="button" class="chipb" draggable="true" data-id="${p.id}" title="${esc(p.name)}">${ico}<span class="nm">${esc(p.name)}</span><span class="cd"><span class="dot" style="background:${r[1]}" aria-label="${r[0]}"></span>${esc(sub)}</span></button>`};
 function render(){
@@ -863,8 +870,8 @@ function openInfo(p){
     return `<p>${SLOTLAB[k]}：${top.map(x=>link(x)).join('<span class="sl">/</span>')}</p>`}).join("");
   const sugHtml=sug?`<section><h4>建議配置 <small>依比賽紀錄與玩家推薦・點名稱查看</small></h4>${sug}</section>`
     :`<section><h4>建議配置</h4><p class="none">目前沒有比賽或玩家推薦紀錄。</p></section>`;
-  const r=RECTXT[p.rec]||RECTXT.maybe;
-  $("info-body").innerHTML=`<div class="ihead">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:""}<span class="itier t-${esc(p.tier.replace("+","p"))}">${esc(p.tier)} 級</span><h3>${esc(p.name)}</h3>${p.code?`<small>${esc(p.code)}</small>`:""}</div>
+  const r=unrated(p)?["未評級","目前的天梯表都沒有評過，暫放 D 級，不代表實力"]:RECTXT[p.rec]||RECTXT.maybe;
+  $("info-body").innerHTML=`<div class="ihead">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:""}<span class="itier t-${esc(p.tier.replace("+","p"))}">${unrated(p)?"未評級":esc(p.tier)+" 級"}</span><h3>${esc(p.name)}</h3>${p.code?`<small>${esc(p.code)}</small>`:""}</div>
     <dl>${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
     <div class="irec r-${esc(p.rec)}"><b>${r[0]}</b> ${r[1]}</div>${origHtml}${sugHtml}`;
   $("info-edit").dataset.id=p.id;

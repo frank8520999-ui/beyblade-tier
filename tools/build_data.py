@@ -116,6 +116,18 @@ def main():
                       "style": style, "img": f"img/{kind}/{key}.webp", "src": i["img"], "n": len(per),
                       "weight": weights.get((kind, key), ""), "avg": round(avg, 2)})
 
+    # parts that no tier list rates (data/unrated.json): kept in D and flagged, so they are
+    # listed and can be registered; a part drops out of that file's effect once a list rates it
+    extra = os.path.join(ROOT, "data/unrated.json")
+    have = {p["img"] for p in parts}
+    for u in (json.load(open(extra, encoding="utf-8")) if os.path.exists(extra) else []):
+        kind, key = u["key"].split("/")
+        img = f"img/{kind}/{key}.webp"
+        if img not in have:
+            parts.append({"name": u["name"], "code": u["code"], "kind": kind, "sub": u["sub"], "tier": "D",
+                          "rec": "no", "style": u["style"], "img": img, "src": u["src"], "n": 0,
+                          "weight": u["weight"], "avg": 99, "unrated": True})
+
     # fetch photos
     for p in parts:
         out = os.path.join(ROOT, p["img"])
