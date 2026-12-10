@@ -234,6 +234,28 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
   .chipb .cd{font-size:11px;gap:3px;max-width:100%;text-overflow:ellipsis}
   .chipb .cd .dot{width:7px;height:7px}
 }
+#add[hidden],#undo[hidden],#io[hidden],.jump[hidden]{display:none}
+body:not(.editing) #info-edit{display:none}
+body:not(.editing) .chipb{cursor:pointer}
+#edit[aria-pressed=true]{background:#fff;color:#14141a}
+.jump{position:sticky;top:0;z-index:4;display:flex;gap:6px;padding:8px max(4vw,16px);max-width:1400px;margin:0 auto;background:var(--bg)}
+.jump button{flex:1;max-width:76px;min-height:40px;border:0;border-radius:9px;color:#fff;font:700 18px "Chakra Petch",sans-serif;cursor:pointer}
+.row{scroll-margin-top:60px}
+/* phones: home cards two across, and the type line wraps instead of being cut off */
+@media(max-width:600px){
+  .chipb .cd{white-space:normal;flex-wrap:wrap;justify-content:center;line-height:1.3}
+  .home{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .home .mycard{grid-column:1/-1}
+  .card .ch{padding:12px 12px 10px;gap:4px}
+  .card .ch h2{font-size:19px}
+  .card .ch small{font-size:12px}
+  .card .ch b{font-size:22px}
+  .card .ch b span{font-size:11px}
+  .card .pics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:8px}
+  .card .top3{padding:2px 10px 0;font-size:12px}
+  .card .top3+.top3{display:none}
+  .card .go{padding:8px 10px 12px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -253,6 +275,7 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
   <div class="bar" id="bar">
     <input id="q" class="search" type="text" placeholder="搜尋型號或名稱（CX07 或 CX-07）" autocomplete="off">
     <button id="ftog" class="btn ghost" type="button" aria-expanded="false">篩選</button>
+    <button id="edit" class="btn ghost" type="button" aria-pressed="false">編輯排行</button>
     <button id="add" class="btn" type="button">＋ 新增零件</button>
     <button id="undo" class="btn ghost" type="button" disabled>復原</button>
     <button id="io" class="btn ghost" type="button">匯出／匯入</button>
@@ -306,13 +329,14 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
 </div>
 <nav class="others" id="others" aria-label="其他部位"></nav>
 <p class="count" id="count"></p>
+<nav class="jump" id="jump" aria-label="跳到等級"></nav>
 <main class="board" id="board"></main>
 </div>
 <div class="legend">
   <span><i style="background:#1fbf6a"></i>推薦購買</span>
   <span><i style="background:#f0a400"></i>視情況</span>
   <span><i style="background:#9aa0ab"></i>不推薦</span>
-  <span>等級綜合多份玩家天梯表平均整理（2026 年 12 月），可直接拖曳改成自己的看法。修改存在這台裝置的瀏覽器，換裝置請用「匯出／匯入」。</span>
+  <span>等級綜合多份玩家天梯表平均整理（2026 年 12 月），想改成自己的看法請按排行榜上的「編輯排行」，修改只存在這台裝置的瀏覽器。</span>
 </div>
 <!-- shown on the public copy only (e.g. GitHub Pages); the private claude.ai copy has window.claude and keeps it hidden -->
 <footer class="credit" id="credit" hidden>資料與圖片整理自 <a href="https://beybladehub.app">BeybladeHub</a> 及阿土、維辰孔丘等玩家天梯表；戰鬥陀螺 X 為 TAKARA TOMY 商標，圖片版權屬原權利人。</footer>
@@ -448,15 +472,18 @@ const match=p=>(F.rec==="all"||p.rec===F.rec)&&(F.kind!=="blade"||(subOk(p)&&(F.
 const korder=Object.keys(KINDS);
 const chip=p=>{const k=KINDS[p.kind]||KINDS.blade,r=RECS[p.rec]||RECS.maybe;const sub=[unrated(p)?"未評級":"",p.code,p.sub,p.kind==="blade"?p.style:k[0]].filter(Boolean).join(" · ");
 const ico=p.img?`<span class="ico pic"><img src="${esc(p.img)}" alt="" loading="lazy" draggable="false"></span>`:`<span class="ico" style="background:${k[2]}">${esc(k[1][0])}</span>`;
-return `<button type="button" class="chipb" draggable="true" data-id="${p.id}" title="${esc(p.name)}">${ico}<span class="nm">${esc(p.name)}</span><span class="cd"><span class="dot" style="background:${r[1]}" aria-label="${r[0]}"></span>${esc(sub)}</span></button>`};
+return `<button type="button" class="chipb" draggable="${editMode}" data-id="${p.id}" title="${esc(p.name)}">${ico}<span class="nm">${esc(p.name)}</span><span class="cd"><span class="dot" style="background:${r[1]}" aria-label="${r[0]}"></span>${esc(sub)}</span></button>`};
+let editMode=false;
 function render(){
+  $("add").hidden=$("undo").hidden=$("io").hidden=!editMode;
+  document.body.classList.toggle("editing",editMode);
   const home=F.kind==="home",mine=F.kind==="mine";
   $("home").hidden=!home;$("mine").hidden=!mine;$("page").hidden=home||mine;$("bar").hidden=home||mine;$("crumb").hidden=home;
   document.querySelector(".legend").hidden=mine;
   document.querySelector(".top").classList.toggle("home-top",home||mine);
   if(mine){$("ttl").textContent="我的陀螺";$("tag").textContent="勾選你有的零件，系統告訴你怎麼配出比賽主流配置";document.title="我的陀螺｜陀螺零件天梯";renderMine();return}
   if(home){$("ttl").innerHTML='陀螺零件天梯 <b>X</b>';$("tag").textContent="戰刃、固鎖、輔助戰刃、軸心，四個部位各自排名";document.title="陀螺零件天梯";renderHome();return}
-  $("ttl").textContent=KINDS[F.kind][0]+"排行榜";$("tag").textContent="拖曳零件換等級，點零件看詳細資料";document.title=KINDS[F.kind][0]+"排行榜｜陀螺零件天梯";
+  $("ttl").textContent=KINDS[F.kind][0]+"排行榜";$("tag").textContent=editMode?"拖曳零件換等級，點零件看詳細資料":"點零件看詳細資料";document.title=KINDS[F.kind][0]+"排行榜｜陀螺零件天梯";
   $("others").innerHTML="其他部位："+TABORDER.filter(k=>k!==F.kind).map(k=>`<a href="#${k}">${KINDS[k][0]}</a>`).join("");
   const hits=parts.filter(match);
   $("fb").hidden=$("fs").hidden=F.kind!=="blade";
@@ -469,7 +496,10 @@ function render(){
   $("board").innerHTML=TIERS.map(([t,sub,col])=>{
     const its=vis.filter(p=>p.tier===t).sort((a,b)=>a.code.localeCompare(b.code)||a.name.localeCompare(b.name));
     if(!its.length&&filtered)return"";
-    return `<section class="row" data-tier="${esc(t)}"><div class="lab" style="background:${col}"><div>${esc(t)}${sub?`<small>${sub}</small>`:""}</div></div><div class="items">${its.length?its.map(chip).join(""):'<span class="empty">把零件拖到這裡</span>'}</div></section>`}).join("")||'<p class="empty" style="padding:20px 0">找不到符合條件的零件，換個關鍵字或篩選試試。</p>';
+    return `<section class="row" data-tier="${esc(t)}"><div class="lab" style="background:${col}"><div>${esc(t)}${sub?`<small>${sub}</small>`:""}</div></div><div class="items">${its.length?its.map(chip).join(""):'<span class="empty">${editMode?"把零件拖到這裡":"—"}</span>'}</div></section>`}).join("")||'<p class="empty" style="padding:20px 0">找不到符合條件的零件，換個關鍵字或篩選試試。</p>';
+  const rows=[...$("board").querySelectorAll(".row")].map(r=>r.dataset.tier);
+  $("jump").hidden=rows.length<2;
+  $("jump").innerHTML=TIERS.filter(([t])=>rows.includes(t)).map(([t,,col])=>`<button type="button" data-tier="${t}" style="background:${col}">${t}</button>`).join("");
 }
 
 let tt;
@@ -477,6 +507,8 @@ function toast(msg,canUndo=true){$("toastT").textContent=msg;$("toastU").hidden=
 $("toastU").addEventListener("click",()=>{undo();$("toast").classList.remove("on")});
 $("undo").addEventListener("click",undo);
 
+$("jump").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  $("board").querySelector(`.row[data-tier="${b.dataset.tier}"]`)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
 // drag and drop between tiers
 let dragId=null;
 const board=$("board");
@@ -519,6 +551,7 @@ dlg.addEventListener("dragover",e=>e.preventDefault());
 dlg.addEventListener("drop",e=>{const f=e.dataTransfer?.files?.[0];if(f){e.preventDefault();loadFile(f)}});
 board.addEventListener("click",e=>{const c=e.target.closest(".chipb");if(c)openInfo(parts.find(x=>x.id===c.dataset.id))});
 $("add").addEventListener("click",()=>openEdit(null));
+$("edit").addEventListener("click",()=>{editMode=!editMode;$("edit").setAttribute("aria-pressed",editMode);$("edit").textContent=editMode?"完成編輯":"編輯排行";render()});
 $("f-cancel").addEventListener("click",()=>dlg.close());
 $("frm").addEventListener("submit",e=>{e.preventDefault();const name=$("f-name").value.trim();if(!name){$("f-name").focus();return}
   snap();const v={name,code:$("f-code").value.trim().toUpperCase(),kind:$("f-kind").value,tier:$("f-tier").value,rec:$("f-rec").value,style:$("f-style").value,img:curImg};
