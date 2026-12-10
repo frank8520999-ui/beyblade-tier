@@ -191,6 +191,8 @@ FIRST_NAME = {"CX-20": "鳳凰武力 WH M-65MT", "UX-10": "騎士圓甲 3-85BS"}
 
 # the page for UX-10 gave the wrong ratchet / bit (it read the "U" of "customize set U" as a bit)
 FIRST_PARTS = {"UX-10": ["blade/KnMl", "ratchet/3-85", "bit/BS"]}
+# pages that list only the ratchet and bit although the box has a ranked blade
+MISSING_PARTS = {"UX-00-bxg19": ["blade/HlHm"]}      # FC Barcelona set: Hells Hammer
 
 
 def main():
@@ -261,6 +263,8 @@ def main():
             beys[0]["parts"] = FIRST_PARTS.get(pid, beys[0]["parts"])
             beys[0]["url"] = thumbs.get(pid, "")
             beys += [dict(b) for b in EXTRA_BEYS[pid]]
+        if pid in MISSING_PARTS and beys:
+            beys[0]["parts"] = MISSING_PARTS[pid] + [k for k in beys[0]["parts"] if k not in MISSING_PARTS[pid]]
         for b in beys:
             url = b.pop("url", "") or thumbs.get(pid, "")
             f = photo(H.unescape(url)) if url else ""
