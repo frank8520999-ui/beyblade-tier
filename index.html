@@ -256,6 +256,7 @@ body:not(.editing) .chipb{cursor:pointer}
   .card .top3+.top3{display:none}
   .card .go{padding:8px 10px 12px;font-size:13px}
 }
+.where{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 10px;min-height:32px;font-size:13px;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
@@ -654,7 +655,8 @@ function comboCard(e,list,cls){
   if(e.auto)meta=`${st}<span class="badge auto">自動配裝</span><span>依天梯等級與比賽常用度從你的零件挑選</span>`;
   else{const bits=[st];if(e.best)bits.push(`<span class="badge${/G1/.test(e.best)?" g1":""}">${esc(e.best)}</span>`);if(e.records)bits.push(`<span>比賽前四名 ${e.records} 次</span>`);if(e.community)bits.push(`<span class="badge">玩家推薦</span>`);meta=bits.join("")}
   const miss=list.filter(x=>!x.have);
-  const note=miss.length?`<p>還缺：<b style="font-size:14px;color:var(--red)">${miss.map(x=>esc(x.lab+" "+x.name)).join("、")}</b></p>`:(e.note?`<p>${esc(e.note)}</p>`:"");
+  const note=miss.length?miss.map(x=>{const bx=x.p?boxesWith(x.p):[];
+    return `<p>還缺：<b style="font-size:14px;color:var(--red)">${esc(x.lab+" "+x.name)}</b>${bx.length?`<br>哪一盒有：${bx.slice(0,2).map(pr=>esc(pr.code+" "+pr.label)+(boxInfo(pr)?`（${esc(boxInfo(pr))}）`:"")).join("、")} <button type="button" class="where" data-go="${esc(pkey(x.p))}">${bx.length>2?`看全部 ${bx.length} 盒`:"看零件"}</button>`:""}</p>`}).join(""):(e.note?`<p>${esc(e.note)}</p>`:"");
   return `<article class="combo${cls?" "+cls:""}"><div class="ps">${tiles}</div><b>${esc(titleOf(list))}</b><div class="meta">${meta}</div>${note}</article>`;
 }
 let balanced=false,buyBy="effect";
@@ -711,7 +713,7 @@ function renderAdvice(){
   lastDeck=deck;
   const kinds=new Set(deck.map(d=>d.st)).size;
   let h=`<div class="dhead"><h3>建議帶去比賽的 3 顆</h3><label class="tog"><input type="checkbox" id="bal"${balanced?" checked":""}> 三顆打法不同（攻擊／持久／防禦／均衡）</label><button type="button" class="btn sm" id="share">分享</button></div>`;
-  h+=deck.length?`<div class="combos">${deck.map(d=>comboCard(d.e,d.list,"deck")).join("")}</div><p class="sub" style="margin-top:8px">三顆之間零件不重複（比賽 3on3 不能用重複零件）。${balanced&&deck.length===3&&kinds<3?"你的零件湊不出三種不同打法，已盡量分散。":""}${deck.length<3?"你的零件只夠組 "+deck.length+" 顆，看下面「下一盒買什麼」補齊。":""}</p>`
+  h+=deck.length?`<div class="combos">${deck.map(d=>comboCard(d.e,d.list,"deck")).join("")}</div><p class="sub" style="margin-top:8px">三顆之間零件不重複（比賽 3on3 不能用重複零件）。${balanced&&deck.length===3&&kinds<3?"你的零件湊不出三種不同打法，已盡量分散。":""}${deck.length<3?"你的零件只夠組 "+deck.length+" 顆，到「該買什麼」分頁看哪一盒能補齊。":""}</p>`
     :'<div class="emptybox">目前的零件還湊不出一顆完整的陀螺：至少要有一個戰刃、一個固鎖、一個軸心。</div>';
   h+=`<h3>你現在就能組的主流配置（${ready.length}）</h3>`;
   h+=ready.length?`<div class="combos">${ready.slice(0,12).map(x=>comboCard(x.e,x.list)).join("")}</div>`:'<div class="emptybox">比賽紀錄裡的配置你都還差零件，看看下面「只差一個零件」。</div>';
@@ -779,7 +781,7 @@ function renderProducts(){
   const rank=p=>{const c=norm(p.code);return !q?0:c===q?0:c.startsWith(q)?1:norm(p.label).startsWith(q)?2:3};
   const order={BX:0,UX:1,CX:2,lim:3};
   const list=PRODS.filter(p=>(pLine==="all"||lineOf(p)===pLine)
-      &&(!q||norm(p.code+" "+p.name+" "+p.tag+" "+(p.series||"")+" "+p.beys.map(b=>b.name).join(" ")).includes(q))
+      &&(!q||norm(p.code+" "+p.name+" "+p.tag+" "+(p.series||"")+(p.series?" BX-00 ":" ")+p.beys.map(b=>b.name).join(" ")).includes(q))
       &&(!pOnly||p.beys.some((b,j)=>hasBey(p.id+"#"+j))))
     .map((p,i)=>({p,i,r:rank(p)})).sort((a,b)=>a.r-b.r||order[lineOf(a.p)]-order[lineOf(b.p)]||a.p.code.localeCompare(b.p.code,"en",{numeric:true})||a.i-b.i).map(x=>x.p);
   $("plist").innerHTML=list.map(p=>{
@@ -893,6 +895,8 @@ async function openShare(){
   const dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;$("sh-dl").hidden=!dl;
 }
 $("adv").addEventListener("click",e=>{if(e.target.closest("#share"))openShare()});
+$("adv").addEventListener("click",e=>{const w=e.target.closest(".where");if(!w)return;const x=parts.find(y=>pkey(y)===w.dataset.go);if(!x)return;
+  openInfo(x);$("info-buy")?.scrollIntoView()});
 $("sh-close").addEventListener("click",()=>$("dsh").close());
 $("sh-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("sh-txt").value);$("sh-copy").textContent="已複製"}catch(_){$("sh-txt").select();$("sh-copy").textContent="請按 Ctrl+C"}setTimeout(()=>$("sh-copy").textContent="複製文字",1800)});
 $("sh-dl").addEventListener("click",async()=>{
@@ -914,6 +918,10 @@ const regular=c=>/^(BX|UX|CX)-(?!00)\d\d/.test(c)?0:1;
 function beysWith(key){const out=[];if(!key)return out;
   PRODS.forEach(pr=>pr.beys.forEach(b=>{if(b.parts.includes(key))out.push({pr,b})}));
   return out.sort((a,b)=>regular(a.pr.code)-regular(b.pr.code)||(a.pr.random?1:0)-(b.pr.random?1:0)||a.pr.code.localeCompare(b.pr.code,"en",{numeric:true}))}
+function boxesWith(p){const m=new Map();
+  for(const x of beysWith(prodKeyOf(p)))if(!m.has(x.pr.id))m.set(x.pr.id,x.pr);
+  return [...m.values()].sort((a,b)=>(a.random?1:0)-(b.random?1:0)||regular(a.code)-regular(b.code)||(a.price?0:1)-(b.price?0:1)||a.price-b.price||a.code.localeCompare(b.code,"en",{numeric:true}))}
+const boxInfo=pr=>[pr.random?"隨機包，不一定抽中":"",pr.price?"NT$ "+pr.price:""].filter(Boolean).join("・");
 const link=(x,withTier)=>`<button type="button" class="plink" data-go="${esc(pkey(x))}">${esc(x.name)}</button>${withTier?`<span class="pt2">(${esc(x.tier)}級)</span>`:""}`;
 const SLOTLAB={blade:"戰刃",assist:"輔助",ratchet:"固鎖",bit:"軸心"};
 function openInfo(p){
@@ -937,10 +945,12 @@ function openInfo(p){
     return `<p>${SLOTLAB[k]}：${top.map(x=>link(x)).join('<span class="sl">/</span>')}</p>`}).join("");
   const sugHtml=sug?`<section><h4>建議配置 <small>依比賽紀錄與玩家推薦・點名稱查看</small></h4>${sug}</section>`
     :`<section><h4>建議配置</h4><p class="none">目前沒有比賽或玩家推薦紀錄。</p></section>`;
+  const boxes=boxesWith(p);
+  const buyHtml=`<section id="info-buy"><h4>哪一盒有 <small>${boxes.length?`共 ${boxes.length} 盒`:""}</small></h4>${boxes.length?boxes.map(pr=>`<p>${esc(pr.code)} ${esc(pr.label)}${boxInfo(pr)?` <span class="pt2">${esc(boxInfo(pr))}</span>`:""}</p>`).join(""):'<p class="none">目前的商品資料裡找不到。</p>'}</section>`;
   const r=unrated(p)?["未評級","目前的天梯表都沒有評過，暫放 D 級，不代表實力"]:RECTXT[p.rec]||RECTXT.maybe;
   $("info-body").innerHTML=`<div class="ihead">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:""}<span class="itier t-${esc(p.tier.replace("+","p"))}">${unrated(p)?"未評級":esc(p.tier)+" 級"}</span><h3>${esc(p.name)}</h3>${p.code?`<small>${esc(p.code)}</small>`:""}</div>
     <dl>${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
-    <div class="irec r-${esc(p.rec)}"><b>${r[0]}</b> ${r[1]}</div>${origHtml}${sugHtml}`;
+    <div class="irec r-${esc(p.rec)}"><b>${r[0]}</b> ${r[1]}</div>${buyHtml}${origHtml}${sugHtml}`;
   $("info-edit").dataset.id=p.id;
   if(!info.open)info.showModal();
   info.scrollTop=0;
