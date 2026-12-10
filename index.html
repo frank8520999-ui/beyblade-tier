@@ -258,6 +258,14 @@ body:not(.editing) .chipb{cursor:pointer}
   .card .go{padding:8px 10px 12px;font-size:13px}
 }
 .where{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:4px 10px;min-height:32px;font-size:13px;font-weight:700;cursor:pointer}
+/* .where is also the small "看全部" button; a missing part tile keeps the tile look */
+.combo .pt.where{border:0;background:none;padding:0;min-height:0;cursor:pointer;font:600 12px/1.2 "Chakra Petch","Noto Sans TC",sans-serif;color:var(--soft)}
+.pt .tip{display:none;position:absolute;left:0;top:100%;z-index:20;width:230px;padding:10px 12px;border-radius:10px;background:#14141a;color:#fff;text-align:left;font:500 13px/1.45 "Noto Sans TC",sans-serif;font-style:normal;box-shadow:0 10px 28px #0006}
+.tip u,.tip s,.tip small{display:block;text-decoration:none}
+.tip u{color:#ffd400;font-weight:700}
+.tip s{margin:4px 0}
+.tip small{color:#aab0bd;font-size:12px}
+@media(hover:hover){.pt.where:hover .tip,.pt.where:focus-visible .tip{display:block}}
 </style>
 </head>
 <body>
@@ -660,7 +668,10 @@ function pickDeck(ready,own=owned,balanced=false,limit=80){
 }
 const deckValue=d=>d.reduce((s,c)=>s+c.v,0);
 function comboCard(e,list,cls){
-  const tiles=list.map(x=>`<div class="pt${x.have?"":" miss"}"><span>${x.p&&x.p.img?`<img src="${esc(x.p.img)}" alt="">`:""}</span><em>${esc(x.k==="blade"&&x.p&&x.p.sub?x.p.sub:x.lab)}</em>${esc(nameOf(x))}</div>`).join("");
+  // a missing part also says where to buy it: hover for the first boxes, click or tap for all of them
+  const tiles=list.map(x=>{const bx=!x.have&&x.p?boxesWith(x.p):[];
+    const tip=bx.length?`<i class="tip" role="tooltip"><u>哪一盒有（${bx.length} 盒）</u>${bx.slice(0,4).map(pr=>`<s>${esc(pr.code+" "+pr.label)}${boxInfo(pr)?`<small>${esc(boxInfo(pr))}</small>`:""}</s>`).join("")}<u>點一下看全部</u></i>`:"";
+    return `<div class="pt${x.have?"":" miss"}${bx.length?` where" data-go="${esc(pkey(x.p))}" tabindex="0" role="button" aria-label="缺 ${esc(x.name)}，看哪一盒有`:""}"><span>${x.p&&x.p.img?`<img src="${esc(x.p.img)}" alt="">`:""}</span><em>${esc(x.k==="blade"&&x.p&&x.p.sub?x.p.sub:x.lab)}</em>${esc(nameOf(x))}${tip}</div>`}).join("");
   const st=`<span class="badge st">${STYLEN[styleOf(list)]||"均衡型"}</span>`;
   let meta="";
   if(e.auto)meta=`${st}<span class="badge auto">自動配裝</span><span>依天梯等級與比賽常用度從你的零件挑選</span>`;
@@ -909,6 +920,7 @@ async function openShare(){
 $("adv").addEventListener("click",e=>{if(e.target.closest("#share"))openShare()});
 $("adv").addEventListener("click",e=>{const w=e.target.closest(".where");if(!w)return;const x=parts.find(y=>pkey(y)===w.dataset.go);if(!x)return;
   openInfo(x);$("info-buy")?.scrollIntoView()});
+$("adv").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".pt.where")){e.preventDefault();e.target.click()}});
 $("sh-close").addEventListener("click",()=>$("dsh").close());
 $("sh-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("sh-txt").value);$("sh-copy").textContent="已複製"}catch(_){$("sh-txt").select();$("sh-copy").textContent="請按 Ctrl+C"}setTimeout(()=>$("sh-copy").textContent="複製文字",1800)});
 $("sh-dl").addEventListener("click",async()=>{
