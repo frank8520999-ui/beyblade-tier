@@ -266,6 +266,10 @@ body:not(.editing) .chipb{cursor:pointer}
 .tip s{margin:4px 0}
 .tip small{color:#aab0bd;font-size:12px}
 @media(hover:hover){.pt.where:hover .tip,.pt.where:focus-visible .tip{display:block}}
+.from summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--soft);min-height:28px;display:flex;align-items:center;gap:6px}
+.from summary::before{content:"▸"}
+.from[open] summary::before{content:"▾"}
+.combo .from p{font-size:13px}
 </style>
 </head>
 <body>
@@ -674,12 +678,16 @@ function comboCard(e,list,cls){
     return `<div class="pt${x.have?"":" miss"}${bx.length?` where" data-go="${esc(pkey(x.p))}" tabindex="0" role="button" aria-label="缺 ${esc(x.name)}，看哪一盒有`:""}"><span>${x.p&&x.p.img?`<img src="${esc(x.p.img)}" alt="">`:""}</span><em>${esc(x.k==="blade"&&x.p&&x.p.sub?x.p.sub:x.lab)}</em>${esc(nameOf(x))}${tip}</div>`}).join("");
   const st=`<span class="badge st">${STYLEN[styleOf(list)]||"均衡型"}</span>`;
   let meta="";
-  if(e.auto)meta=`${st}<span class="badge auto">自動配裝</span><span>依天梯等級與比賽常用度從你的零件挑選</span>`;
+  if(e.auto)meta=`${st}<span class="badge auto">混搭配裝</span><span>用你的零件重新組合，不是現成的一顆</span>`;
   else{const bits=[st];if(e.best)bits.push(`<span class="badge${/G1/.test(e.best)?" g1":""}">${esc(e.best)}</span>`);if(e.records)bits.push(`<span>比賽前四名 ${e.records} 次</span>`);if(e.community)bits.push(`<span class="badge">玩家推薦</span>`);meta=bits.join("")}
   const miss=list.filter(x=>!x.have);
   const note=miss.length?miss.map(x=>{const bx=x.p?boxesWith(x.p):[];
     return `<p>還缺：<b style="font-size:14px;color:var(--red)">${esc(x.lab+" "+x.name)}</b>${bx.length?`<br>哪一盒有：${bx.slice(0,2).map(pr=>esc(pr.code+" "+pr.label)+(boxInfo(pr)?`（${esc(boxInfo(pr))}）`:"")).join("、")} <button type="button" class="where" data-go="${esc(pkey(x.p))}">${bx.length>2?`看全部 ${bx.length} 盒`:"看零件"}</button>`:""}</p>`}).join(""):(e.note?`<p>${esc(e.note)}</p>`:"");
-  return `<article class="combo${cls?" "+cls:""}"><div class="ps">${tiles}</div><b>${esc(titleOf(list))}</b><div class="meta">${meta}</div>${note}</article>`;
+  // for the three picks: say which of the visitor's beys each part comes out of
+  const from=cls==="deck"?`<details class="from"${e.auto?" open":""}><summary>零件從哪來</summary>${list.map(x=>{
+    const names=x.p?[...new Set(mybeys.filter(b=>b.parts.includes(pkey(x.p))).map(b=>b.name))]:[];
+    return `<p>${esc(x.name)} ← ${names.length?esc(names.slice(0,2).join("、")+(names.length>2?" 等":"")):"你在「我有的零件」勾的"}</p>`}).join("")}</details>`:"";
+  return `<article class="combo${cls?" "+cls:""}"><div class="ps">${tiles}</div><b>${esc(titleOf(list))}</b><div class="meta">${meta}</div>${note}${from}</article>`;
 }
 let balanced=false,buyBy="effect";
 try{balanced=localStorage.getItem("beytier.balance")==="1"}catch(e){}
@@ -904,7 +912,7 @@ async function deckPicture(){
       g.fillStyle="#c9ccd6";g.font=`600 22px ${F}`;g.textAlign="center";g.fillText(it.name,x+60,y+180);g.textAlign="left";x+=136}
     // full names are long, so they go under the pictures (squeezed to the card width if needed)
     g.fillStyle="#fff";g.font=`700 30px ${F}`;g.fillText(titleOf(d.list),68,y+226,W-136);
-    g.fillStyle="#ffd400";g.font=`700 24px ${F}`;g.fillText((STYLEN[d.st]||"均衡型")+(d.e.best?"・"+d.e.best:d.e.auto?"・自動配裝":"・玩家推薦"),68,y+260);
+    g.fillStyle="#ffd400";g.font=`700 24px ${F}`;g.fillText((STYLEN[d.st]||"均衡型")+(d.e.best?"・"+d.e.best:d.e.auto?"・混搭配裝":"・玩家推薦"),68,y+260);
   }
   g.fillStyle="#9aa0ab";g.font=`500 22px ${F}`;g.fillText("陀螺零件天梯",56,H-30);
   return c;
