@@ -270,6 +270,7 @@ body:not(.editing) .chipb{cursor:pointer}
 .from summary::before{content:"▸"}
 .from[open] summary::before{content:"▾"}
 .combo .from p{font-size:13px}
+.upd{grid-column:1/-1;margin:0;text-align:right;font-size:13px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -426,6 +427,7 @@ body:not(.editing) .chipb{cursor:pointer}
 
 <script src="data/parts.js"></script>
 <script src="data/names.js"></script>
+<script src="data/updated.js"></script>
 <script src="data/combos.js"></script>
 <script src="data/products.js"></script>
 <script>
@@ -479,6 +481,7 @@ function renderHome(){
   $("home").innerHTML=TABORDER.map(k=>{const all=parts.filter(p=>p.kind===k);const top=TIERS.flatMap(([t])=>all.filter(p=>p.tier===t)).slice(0,6);
     const best=all.filter(p=>p.tier==="S+").map(p=>p.name).slice(0,4).join("、")||"—";
     return `<a class="card" href="#${k}"><div class="ch" style="background:${KINDS[k][2]}"><div><h2>${KINDS[k][0]}</h2><small>${KINDS[k][1]}</small></div><b>${all.length}<span>個</span></b></div><div class="pics">${top.map(p=>`<span>${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:""}</span>`).join("")}</div><div><p class="top3"><em>S+</em>${esc(best)}</p><p class="top3">${NOTE[k]}</p><div class="go">看${KINDS[k][0]}排行榜 →</div></div></a>`}).join("")
+    +(window.UPDATED?`<p class="upd">資料更新時間：${esc(window.UPDATED)}</p>`:"")
     +`<a class="mycard" href="#mine"><div><h2>我的陀螺</h2><p>勾選你有的零件，馬上算出能組的比賽主流配置${owned.size?`（已勾 ${owned.size} 個）`:""}</p></div><span class="go">開始配裝 →</span></a>`;
 }
 
