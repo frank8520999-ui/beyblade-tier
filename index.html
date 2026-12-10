@@ -162,6 +162,8 @@ input[type=file]{display:none}
 .cd{font:600 13px "Chakra Petch","Noto Sans TC",sans-serif;color:var(--soft);display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);padding:4px max(4vw,16px) 28px;max-width:1400px;margin:0 auto}
+.credit{font-size:13px;color:var(--soft);padding:0 max(4vw,16px) 28px;max-width:1400px;margin:0 auto}
+.credit a{color:inherit}
 .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
 .count{font:600 14px "Chakra Petch",sans-serif;color:var(--soft);padding:0 max(4vw,16px);max-width:1400px;margin:12px auto 0}
 dialog{border:0;border-radius:16px;padding:0;width:min(460px,calc(100vw - 24px));background:var(--bg);color:var(--ink);box-shadow:0 20px 50px #0006}
@@ -251,6 +253,8 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
   <span><i style="background:#9aa0ab"></i>不推薦</span>
   <span>等級綜合多份玩家天梯表平均整理（2026 年 12 月），可直接拖曳改成自己的看法。修改存在這台裝置的瀏覽器，換裝置請用「匯出／匯入」。</span>
 </div>
+<!-- shown on the public copy only (e.g. GitHub Pages); the private claude.ai copy has window.claude and keeps it hidden -->
+<footer class="credit" id="credit" hidden>資料與圖片整理自 <a href="https://beybladehub.app">BeybladeHub</a> 及阿土、維辰孔丘等玩家天梯表；戰鬥陀螺 X 為 TAKARA TOMY 商標，圖片版權屬原權利人。</footer>
 
 <dialog id="dlg">
   <div class="dh" id="dlgT">編輯零件</div>
@@ -780,6 +784,7 @@ $("sh-dl").addEventListener("click",async()=>{
 });
 
 
+if(!window.claude)$("credit").hidden=false;
 route();
 }
 </script>
