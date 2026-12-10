@@ -217,6 +217,23 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .ch h2,.ch b{white-space:nowrap}
 @media (min-width:700px){.ch h2{font-size:clamp(18px,1.9vw,30px)}}
+.mine [hidden]{display:none}
+.mtabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px 0;background:var(--bg)}
+.mtabs button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.mtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mtabs small{font:700 13px "Chakra Petch",sans-serif;opacity:.7}
+#ftog{display:none}
+/* phones: filters fold away and parts show as small tiles, three in a row */
+@media(max-width:600px){
+  #ftog{display:inline-block}
+  .filters:not(.open){display:none}
+  .items{gap:6px;padding:6px}
+  .chipb{width:calc((100% - 12px)/3);grid-template-columns:minmax(0,1fr);justify-items:center;align-content:start;text-align:center;gap:3px;padding:6px 3px}
+  .chipb .ico{grid-row:auto;width:52px;height:52px}
+  .chipb .nm{white-space:normal;font-size:12px;line-height:1.25;overflow-wrap:anywhere}
+  .chipb .cd{font-size:11px;gap:3px;max-width:100%;text-overflow:ellipsis}
+  .chipb .cd .dot{width:7px;height:7px}
+}
 </style>
 </head>
 <body>
@@ -235,6 +252,7 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
   </div>
   <div class="bar" id="bar">
     <input id="q" class="search" type="text" placeholder="搜尋型號或名稱（CX07 或 CX-07）" autocomplete="off">
+    <button id="ftog" class="btn ghost" type="button" aria-expanded="false">篩選</button>
     <button id="add" class="btn" type="button">＋ 新增零件</button>
     <button id="undo" class="btn ghost" type="button" disabled>復原</button>
     <button id="io" class="btn ghost" type="button">匯出／匯入</button>
@@ -242,14 +260,23 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
 </header>
 <main class="home" id="home" aria-label="選擇部位"></main>
 <main class="mine" id="mine" hidden>
-  <section>
+  <nav class="mtabs" id="mtabs" aria-label="我的陀螺分頁">
+    <button type="button" data-t="pick" aria-pressed="true">勾陀螺<small id="t-n"></small></button>
+    <button type="button" data-t="deck" aria-pressed="false">配置建議</button>
+    <button type="button" data-t="buy" aria-pressed="false">該買什麼</button>
+  </nav>
+  <section data-tab="deck" hidden>
     <h2>比賽配置建議</h2>
     <p class="sub">依你勾選的零件，從比賽前四名紀錄（2026 年 5–7 月台灣賽場）和玩家推薦配置中找出能組的；沒有紀錄的上蓋，依天梯等級自動配。</p>
-    <p class="sub" id="sync">只存在這台裝置的瀏覽器</p>
     <div id="adv"></div>
   </section>
-  <section>
+  <section data-tab="buy" hidden>
+    <h2>該買什麼</h2>
+    <div id="buybox"></div>
+  </section>
+  <section data-tab="pick">
     <h2>勾選我的陀螺 <span id="bN" class="badge"></span></h2>
+    <p class="sub" id="sync">只存在這台裝置的瀏覽器</p>
     <p class="sub">勾你有的陀螺，它的上蓋、固鎖、軸心（CX 含輔助戰刃）會自動登記；取消勾選就移除。套組裡每顆分開勾，隨機包勾你抽到的款式。</p>
     <div class="addbey">
       <div class="ownbar">
@@ -260,7 +287,7 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
       <div id="plist" class="plist"></div>
     </div>
   </section>
-  <section>
+  <section data-tab="pick">
     <h2>我有的零件 <span id="ownN" class="badge"></span></h2>
     <p class="sub">也可以一個一個點：點一下零件就是「有」，再點一下取消。只存在這台裝置的瀏覽器。</p>
     <div class="ownbar">
@@ -272,7 +299,7 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
   </section>
 </main>
 <div id="page">
-<div class="filters">
+<div class="filters" id="filters">
   <div class="grp" id="fb"><span>種類</span></div>
   <div class="grp" id="fs"><span>屬性</span></div>
   <div class="grp" id="fr"><span>建議</span></div>
@@ -433,6 +460,8 @@ function render(){
   $("others").innerHTML="其他部位："+TABORDER.filter(k=>k!==F.kind).map(k=>`<a href="#${k}">${KINDS[k][0]}</a>`).join("");
   const hits=parts.filter(match);
   $("fb").hidden=$("fs").hidden=F.kind!=="blade";
+  const nf=(F.rec!=="all")+(F.kind==="blade"?(F.sub!=="all")+(F.style!=="all"):0);
+  $("ftog").textContent=nf?`篩選（${nf}）`:"篩選";
   const vis=hits.filter(p=>p.kind===F.kind);
   const all=parts.filter(p=>p.kind===F.kind).length;
   $("count").textContent=`${KINDS[F.kind][0]}排行榜：顯示 ${vis.length} ／ 共 ${all} 個`;
@@ -639,8 +668,9 @@ function buyAdvice(){
 }
 function renderAdvice(){
   const box=$("adv");
-  const buy=`<div class="dhead"><h3>下一盒買什麼最划算</h3><div class="grp" id="buyby"><button type="button" class="pill" data-v="effect" aria-pressed="${buyBy!=="cp"}">依效果</button><button type="button" class="pill" data-v="cp" aria-pressed="${buyBy==="cp"}">依 CP 值</button></div></div>${buyAdvice()}`;
-  if(!owned.size){lastDeck=[];box.innerHTML='<div class="emptybox">先在下面「勾選我的陀螺」勾你有的陀螺（或在「我有的零件」一個一個點），這裡就會出現能組的比賽配置。</div>'+buy;return}
+  $("t-n").textContent=mybeys.length?` ${mybeys.length}`:"";
+  $("buybox").innerHTML=`<div class="dhead"><h3>下一盒買什麼最划算</h3><div class="grp" id="buyby"><button type="button" class="pill" data-v="effect" aria-pressed="${buyBy!=="cp"}">依效果</button><button type="button" class="pill" data-v="cp" aria-pressed="${buyBy==="cp"}">依 CP 值</button></div></div>${buyAdvice()}`;
+  if(!owned.size){lastDeck=[];box.innerHTML='<div class="emptybox">先到「勾陀螺」分頁勾你有的陀螺，這裡就會出現能組的比賽配置。</div>';return}
   const rows=META.map(e=>({e,list:need(e)})).map(x=>({...x,miss:x.list.filter(y=>!y.have).length}));
   const ready=rows.filter(x=>x.miss===0);
   const near=rows.filter(x=>x.miss===1);
@@ -650,14 +680,13 @@ function renderAdvice(){
   let h=`<div class="dhead"><h3>建議帶去比賽的 3 顆</h3><label class="tog"><input type="checkbox" id="bal"${balanced?" checked":""}> 三顆打法不同（攻擊／持久／防禦／均衡）</label><button type="button" class="btn sm" id="share">分享</button></div>`;
   h+=deck.length?`<div class="combos">${deck.map(d=>comboCard(d.e,d.list,"deck")).join("")}</div><p class="sub" style="margin-top:8px">三顆之間零件不重複（比賽 3on3 不能用重複零件）。${balanced&&deck.length===3&&kinds<3?"你的零件湊不出三種不同打法，已盡量分散。":""}${deck.length<3?"你的零件只夠組 "+deck.length+" 顆，看下面「下一盒買什麼」補齊。":""}</p>`
     :'<div class="emptybox">目前的零件還湊不出一顆完整的陀螺：至少要有一個戰刃、一個固鎖、一個軸心。</div>';
-  h+=buy;
   h+=`<h3>你現在就能組的主流配置（${ready.length}）</h3>`;
   h+=ready.length?`<div class="combos">${ready.slice(0,12).map(x=>comboCard(x.e,x.list)).join("")}</div>`:'<div class="emptybox">比賽紀錄裡的配置你都還差零件，看看下面「只差一個零件」。</div>';
   h+=`<h3>只差一個零件就能組（${near.length}）</h3>`;
   h+=near.length?`<div class="combos">${near.slice(0,12).map(x=>comboCard(x.e,x.list)).join("")}</div>`:'<div class="emptybox">沒有只差一個零件的主流配置。</div>';
   box.innerHTML=h;
 }
-$("adv").addEventListener("click",e=>{const b=e.target.closest("#buyby .pill");if(!b)return;buyBy=b.dataset.v;renderAdvice()});
+$("buybox").addEventListener("click",e=>{const b=e.target.closest("#buyby .pill");if(!b)return;buyBy=b.dataset.v;renderAdvice()});
 $("adv").addEventListener("change",e=>{if(e.target.id!=="bal")return;balanced=e.target.checked;try{localStorage.setItem("beytier.balance",balanced?"1":"0")}catch(_){}touch();renderAdvice()});
 let oOnly=false;
 function renderOwn(){
@@ -736,6 +765,11 @@ $("pline").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)
 $("pq").addEventListener("input",renderProducts);
 $("ponly").addEventListener("click",()=>{pOnly=!pOnly;$("ponly").setAttribute("aria-pressed",pOnly);$("ponly").textContent=pOnly?"顯示全部":"只看已勾";renderProducts()});
 $("plist").addEventListener("change",e=>{const c=e.target.closest("input[data-id]");if(!c)return;setBey(c.dataset.id,c.checked);c.closest(".pc").classList.toggle("on",[...c.closest(".pc").querySelectorAll("input")].some(x=>x.checked))});
+let mtab="pick";
+function showTab(t){mtab=t;
+  $("mtabs").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
+  $("mine").querySelectorAll("[data-tab]").forEach(x=>x.hidden=x.dataset.tab!==t)}
+$("mtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;showTab(b.dataset.t);if($("mine").getBoundingClientRect().top<0)$("mine").scrollIntoView()});
 function renderMine(){renderAdvice();renderOwn();renderProducts();renderBeyCount()}
 $("owngrid").addEventListener("click",e=>{const b=e.target.closest(".ot");if(!b)return;const k=b.dataset.key;
   if(owned.has(k))owned.delete(k);else owned.add(k);saveOwned();b.setAttribute("aria-pressed",owned.has(k));
@@ -884,6 +918,7 @@ info.addEventListener("click",e=>{
   if(e.target.closest("#info-edit")){const x=parts.find(y=>y.id===$("info-edit").dataset.id);info.close();if(x)openEdit(x)}
 });
 if(!window.claude)$("credit").hidden=false;
+$("ftog").addEventListener("click",()=>{const on=$("filters").classList.toggle("open");$("ftog").setAttribute("aria-expanded",on)});
 route();
 }
 </script>
