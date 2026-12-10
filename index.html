@@ -85,6 +85,34 @@ h1 b{font-family:"Chakra Petch",sans-serif;color:var(--yel);font-weight:700}
 .emptybox{border:2px dashed var(--line);border-radius:12px;padding:20px;color:var(--soft);font-size:15px}
 .dhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px}
 .dhead h3{margin-bottom:6px}
+#info{width:min(420px,calc(100vw - 24px));max-height:92vh;overflow-y:auto;background:#15161c;color:#eef0f5;padding:0 18px 16px}
+#info-x{position:sticky;top:12px;float:right;margin-right:-4px;width:40px;height:40px;border-radius:50%;border:1px solid #3a3c48;background:#22232c;color:#c9ccd6;font-size:18px;cursor:pointer;z-index:2}
+.ihead{display:grid;justify-items:center;gap:8px;padding-top:20px;text-align:center;clear:both}
+.ihead img{width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 8px 18px #0008)}
+.ihead h3{margin:0;font-size:24px;line-height:1.2}
+.ihead small{color:#8e92a0;font:600 14px "Chakra Petch",sans-serif}
+.itier{font-weight:900;font-size:18px;padding:4px 20px;border-radius:999px;border:1px solid currentColor;color:#ff4d6d;background:#ff4d6d1a}
+.itier.t-S{color:#ff8a4c;background:#ff8a4c1a}.itier.t-A{color:#f5c034;background:#f5c0341a}.itier.t-B{color:#7ccf5a;background:#7ccf5a1a}.itier.t-C{color:#5aaee8;background:#5aaee81a}.itier.t-D{color:#a899f0;background:#a899f01a}
+#info dl{margin:16px 0 0}
+#info dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 4px;border-bottom:1px solid #2a2c37}
+#info dt{color:#8e92a0;white-space:nowrap}
+#info dd{margin:0;text-align:right;font-weight:700}
+.irec{margin:14px auto 0;width:fit-content;max-width:100%;font-size:14px;padding:6px 16px;border-radius:999px;border:1px solid #b98a1a;color:#e8c066;background:#b98a1a1f}
+.irec.r-yes{border-color:#1f9e5c;color:#6fe0a0;background:#1f9e5c1f}
+.irec.r-no{border-color:#555a69;color:#aab0bd;background:#555a691f}
+#info section{margin-top:16px;padding-top:12px;border-top:1px solid #2a2c37}
+#info h4{margin:0 0 6px;font-size:16px;color:#2fd9b5;border-left:3px solid #2fd9b5;padding-left:8px}
+#info h4 small{font-weight:500;color:#5f9d92;font-size:13px}
+#info section p{margin:4px 0;line-height:1.9}
+#info .none{color:#8e92a0}
+.plink{border:0;background:none;color:#fff;font:inherit;font-weight:700;padding:4px 2px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.plink:hover{color:#2fd9b5}
+.pt2{color:#8e92a0;font-size:14px;margin-left:4px}
+.sl{color:#5d606c;margin:0 6px}
+.ifoot{margin-top:18px;text-align:center}
+#info-edit{min-height:40px;padding:0 18px;border-radius:10px;border:1px solid #3a3c48;background:transparent;color:#aab0bd;cursor:pointer;font-size:14px}
+#info button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.imgacts .btn.ghost{color:var(--ink);border-color:var(--line)}
 .btn.sm{height:40px;font-size:14px;padding:0 14px}
 #dsh{width:min(620px,calc(100vw - 24px))}
 .tog{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;color:var(--ink);cursor:pointer;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
@@ -289,6 +317,12 @@ textarea{height:220px;padding:10px;font:13px/1.4 ui-monospace,monospace;resize:v
   </form>
 </dialog>
 
+<dialog id="info" aria-label="零件資訊">
+  <button type="button" id="info-x" aria-label="關閉">✕</button>
+  <div id="info-body"></div>
+  <div class="ifoot"><button type="button" id="info-edit">編輯這個零件</button></div>
+</dialog>
+
 <dialog id="dsh">
   <div class="dh">分享我的比賽三顆</div>
   <form method="dialog" onsubmit="return false">
@@ -384,7 +418,7 @@ function render(){
   document.querySelector(".top").classList.toggle("home-top",home||mine);
   if(mine){$("ttl").textContent="我的陀螺";$("tag").textContent="勾選你有的零件，系統告訴你怎麼配出比賽主流配置";document.title="我的陀螺｜陀螺零件天梯";renderMine();return}
   if(home){$("ttl").innerHTML='陀螺零件天梯 <b>X</b>';$("tag").textContent="戰刃、固鎖、輔助戰刃、軸心，四個部位各自排名";document.title="陀螺零件天梯";renderHome();return}
-  $("ttl").textContent=KINDS[F.kind][0]+"排行榜";$("tag").textContent="拖曳零件換等級，點零件可編輯";document.title=KINDS[F.kind][0]+"排行榜｜陀螺零件天梯";
+  $("ttl").textContent=KINDS[F.kind][0]+"排行榜";$("tag").textContent="拖曳零件換等級，點零件看詳細資料";document.title=KINDS[F.kind][0]+"排行榜｜陀螺零件天梯";
   $("others").innerHTML="其他部位："+TABORDER.filter(k=>k!==F.kind).map(k=>`<a href="#${k}">${KINDS[k][0]}</a>`).join("");
   const hits=parts.filter(match);
   $("fb").hidden=$("fs").hidden=F.kind!=="blade";
@@ -443,7 +477,7 @@ $("f-url").addEventListener("change",e=>{const v=e.target.value.trim();if(!v){se
 dlg.addEventListener("paste",e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith("image/"));if(it){e.preventDefault();loadFile(it.getAsFile())}});
 dlg.addEventListener("dragover",e=>e.preventDefault());
 dlg.addEventListener("drop",e=>{const f=e.dataTransfer?.files?.[0];if(f){e.preventDefault();loadFile(f)}});
-board.addEventListener("click",e=>{const c=e.target.closest(".chipb");if(c)openEdit(parts.find(x=>x.id===c.dataset.id))});
+board.addEventListener("click",e=>{const c=e.target.closest(".chipb");if(c)openInfo(parts.find(x=>x.id===c.dataset.id))});
 $("add").addEventListener("click",()=>openEdit(null));
 $("f-cancel").addEventListener("click",()=>dlg.close());
 $("frm").addEventListener("submit",e=>{e.preventDefault();const name=$("f-name").value.trim();if(!name){$("f-name").focus();return}
@@ -784,6 +818,53 @@ $("sh-dl").addEventListener("click",async()=>{
 });
 
 
+// ===== 零件資訊卡：click a part to see what it is, what it came with and what to pair it with =====
+const info=$("info");
+const RECTXT={yes:["推薦","比賽主力，優先入手"],maybe:["視情況","有一定實用性，視預算考慮"],no:["不推薦","比賽少用，喜歡再收"]};
+// the untouched built-in entry for this part (weight and photo key come from here, not from the user's edits)
+const baseOf=p=>(window.PARTS||[]).find(s=>s.kind===p.kind&&s.name===p.name&&(s.sub||"")===(p.sub||""));
+const prodKeyOf=p=>{const b=baseOf(p);return b?b.img.slice(4,-5):""};
+const regular=c=>/^(BX|UX|CX)-(?!00)\d\d/.test(c)?0:1;
+// every boxed bey that contains this part, normal numbered products first
+function beysWith(key){const out=[];if(!key)return out;
+  PRODS.forEach(pr=>pr.beys.forEach(b=>{if(b.parts.includes(key))out.push({pr,b})}));
+  return out.sort((a,b)=>regular(a.pr.code)-regular(b.pr.code)||(a.pr.random?1:0)-(b.pr.random?1:0)||a.pr.code.localeCompare(b.pr.code,"en",{numeric:true}))}
+const link=(x,withTier)=>`<button type="button" class="plink" data-go="${esc(pkey(x))}">${esc(x.name)}</button>${withTier?`<span class="pt2">(${esc(x.tier)}級)</span>`:""}`;
+const SLOTLAB={blade:"戰刃",assist:"輔助",ratchet:"固鎖",bit:"軸心"};
+function openInfo(p){
+  const key=prodKeyOf(p),base=baseOf(p),found=beysWith(key);
+  const rows=[["分類",`${KINDS[p.kind][0]} ${KINDS[p.kind][1]}${p.sub?`・CX ${p.sub}`:""}`]];
+  if(p.style)rows.push(["類型",p.style]);
+  const codes=[...new Set(found.map(x=>x.pr.code))];
+  if(codes.length||p.code)rows.push(["來源產品",codes.length?codes.slice(0,4).join("、")+(codes.length>4?` 等 ${codes.length} 個`:""):p.code]);
+  if(base&&base.weight)rows.push(["重量",base.weight]);
+  // original set-up: the first normal product that holds this part together with other parts
+  const orig=found.find(x=>x.b.parts.length>1);
+  let origHtml="";
+  if(orig){const others=orig.b.parts.filter(k=>k!==key).map(byImg).filter(Boolean);
+    if(others.length)origHtml=`<section><h4>原裝配置 <small>${esc(orig.pr.code)}・點名稱查看</small></h4>${others.map(x=>`<p>${SLOTLAB[x.kind]}：${link(x,true)}</p>`).join("")}</section>`}
+  // suggested set-up: what this part is most often used with in results and recommended builds
+  const tally={};
+  META.forEach(e=>{if(!e.req.some(r=>r.p&&pkey(r.p)===pkey(p)))return;
+    e.req.forEach(r=>{if(!r.p||r.p.kind===p.kind)return;const k=r.p.kind;(tally[k]||(tally[k]=new Map())).set(pkey(r.p),((tally[k]&&tally[k].get(pkey(r.p)))||0)+e.score)})});
+  const sug=["blade","assist","ratchet","bit"].filter(k=>tally[k]).map(k=>{
+    const top=[...tally[k]].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([id])=>parts.find(x=>pkey(x)===id)).filter(Boolean);
+    return `<p>${SLOTLAB[k]}：${top.map(x=>link(x)).join('<span class="sl">/</span>')}</p>`}).join("");
+  const sugHtml=sug?`<section><h4>建議配置 <small>依比賽紀錄與玩家推薦・點名稱查看</small></h4>${sug}</section>`
+    :`<section><h4>建議配置</h4><p class="none">目前沒有比賽或玩家推薦紀錄。</p></section>`;
+  const r=RECTXT[p.rec]||RECTXT.maybe;
+  $("info-body").innerHTML=`<div class="ihead">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:""}<span class="itier t-${esc(p.tier.replace("+","p"))}">${esc(p.tier)} 級</span><h3>${esc(p.name)}</h3>${p.code?`<small>${esc(p.code)}</small>`:""}</div>
+    <dl>${rows.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>
+    <div class="irec r-${esc(p.rec)}"><b>${r[0]}</b> ${r[1]}</div>${origHtml}${sugHtml}`;
+  $("info-edit").dataset.id=p.id;
+  if(!info.open)info.showModal();
+  info.scrollTop=0;
+}
+info.addEventListener("click",e=>{
+  if(e.target===info||e.target.closest("#info-x")){info.close();return}
+  const go=e.target.closest("[data-go]");if(go){const x=parts.find(y=>pkey(y)===go.dataset.go);if(x)openInfo(x);return}
+  if(e.target.closest("#info-edit")){const x=parts.find(y=>y.id===$("info-edit").dataset.id);info.close();if(x)openEdit(x)}
+});
 if(!window.claude)$("credit").hidden=false;
 route();
 }

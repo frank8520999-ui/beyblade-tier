@@ -8,7 +8,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/ArPg.webp",
-"n": 5
+"n": 5,
+"weight": "38.2g"
 },
 {
 "name": "戰神",
@@ -19,7 +20,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/chip-Vl.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "帝王",
@@ -30,7 +32,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/chip-Em.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "魔導神杖",
@@ -41,7 +44,8 @@
 "rec": "yes",
 "style": "耐久",
 "img": "img/blade/WzRd.webp",
-"n": 5
+"n": 5,
+"weight": "35.37g"
 },
 {
 "name": "鮫鯊狂鱗",
@@ -52,7 +56,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/ShSc.webp",
-"n": 5
+"n": 5,
+"weight": "37.69g"
 },
 {
 "name": "榮耀武神",
@@ -63,7 +68,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/GlVl.webp",
-"n": 5
+"n": 5,
+"weight": "43.57g"
 },
 {
 "name": "凱旋巨神",
@@ -74,7 +80,8 @@
 "rec": "yes",
 "style": "均衡",
 "img": "img/blade/SgSp.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "極變",
@@ -85,7 +92,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/metal-Dl.webp",
-"n": 5
+"n": 5,
+"weight": ""
 },
 {
 "name": "隕星龍騎士",
@@ -96,7 +104,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/MtDg.webp",
-"n": 5
+"n": 5,
+"weight": "39.12g"
 },
 {
 "name": "騎士重盾 2.0",
@@ -107,7 +116,8 @@
 "rec": "yes",
 "style": "防禦",
 "img": "img/blade/KnSh2.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "消逝路西法",
@@ -118,7 +128,8 @@
 "rec": "yes",
 "style": "防禦",
 "img": "img/blade/VnLc.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "子彈獅鷲",
@@ -129,7 +140,8 @@
 "rec": "yes",
 "style": "均衡",
 "img": "img/blade/BlGr.webp",
-"n": 5
+"n": 5,
+"weight": "61g"
 },
 {
 "name": "堅韌 T",
@@ -140,7 +152,8 @@
 "rec": "yes",
 "style": "防禦",
 "img": "img/blade/over-T.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "巔峰 P",
@@ -151,7 +164,8 @@
 "rec": "yes",
 "style": "均衡",
 "img": "img/blade/over-P.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "流速 F",
@@ -162,7 +176,8 @@
 "rec": "yes",
 "style": "耐久",
 "img": "img/blade/over-F.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "飛龍颶風",
@@ -173,7 +188,8 @@
 "rec": "yes",
 "style": "防禦",
 "img": "img/blade/WyHv.webp",
-"n": 5
+"n": 5,
+"weight": "35.2g"
 },
 {
 "name": "鳳凰飛翼",
@@ -184,7 +200,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/PhWn.webp",
-"n": 5
+"n": 5,
+"weight": "38.53g"
 },
 {
 "name": "蒼穹龍騎士",
@@ -195,7 +212,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/CbDg.webp",
-"n": 5
+"n": 5,
+"weight": "37.8g"
 },
 {
 "name": "蒼龍突擊",
@@ -206,7 +224,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/DrSt.webp",
-"n": 5
+"n": 5,
+"weight": "41.25g"
 },
 {
 "name": "荷魯斯碎擊",
@@ -217,7 +236,8 @@
 "rec": "yes",
 "style": "耐久",
 "img": "img/blade/HrSh.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "爆擊",
@@ -228,7 +248,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/main-Bl.webp",
-"n": 5
+"n": 5,
+"weight": ""
 },
 {
 "name": "堡壘",
@@ -239,7 +260,8 @@
 "rec": "yes",
 "style": "防禦",
 "img": "img/blade/metal-Fr.webp",
-"n": 5
+"n": 5,
+"weight": ""
 },
 {
 "name": "霜輝銀狼",
@@ -250,7 +272,8 @@
 "rec": "yes",
 "style": "耐久",
 "img": "img/blade/SlWl.webp",
-"n": 5
+"n": 5,
+"weight": "36.98g"
 },
 {
 "name": "時鐘幻象",
@@ -261,7 +284,8 @@
 "rec": "yes",
 "style": "耐久",
 "img": "img/blade/ClMr.webp",
-"n": 5
+"n": 5,
+"weight": "37.75g"
 },
 {
 "name": "古屍詛咒",
@@ -272,7 +296,8 @@
 "rec": "yes",
 "style": "防禦",
 "img": "img/blade/MmCr.webp",
-"n": 5
+"n": 5,
+"weight": "37.52g"
 },
 {
 "name": "惡魔幽冥",
@@ -283,7 +308,8 @@
 "rec": "yes",
 "style": "均衡",
 "img": "img/blade/HlNt.webp",
-"n": 5
+"n": 5,
+"weight": "42.57g"
 },
 {
 "name": "暴龍霸擊",
@@ -294,7 +320,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/TyBt.webp",
-"n": 4
+"n": 4,
+"weight": "37g"
 },
 {
 "name": "閃擊",
@@ -305,7 +332,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/metal-Bl.webp",
-"n": 5
+"n": 5,
+"weight": ""
 },
 {
 "name": "蒼龍爆刃",
@@ -316,7 +344,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/DrBs.webp",
-"n": 5
+"n": 5,
+"weight": "36.54g"
 },
 {
 "name": "武力",
@@ -327,7 +356,8 @@
 "rec": "yes",
 "style": "均衡",
 "img": "img/blade/metal-Fc.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "武士星劍",
@@ -338,7 +368,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/SmSb.webp",
-"n": 4
+"n": 4,
+"weight": "36.39g"
 },
 {
 "name": "天蠍長矛",
@@ -349,7 +380,8 @@
 "rec": "yes",
 "style": "均衡",
 "img": "img/blade/ScSp.webp",
-"n": 4
+"n": 4,
+"weight": "39.67g"
 },
 {
 "name": "破裂 B",
@@ -360,7 +392,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/blade/over-B.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "超越 O",
@@ -371,7 +404,8 @@
 "rec": "yes",
 "style": "耐久",
 "img": "img/blade/over-O.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "滅世",
@@ -382,7 +416,8 @@
 "rec": "yes",
 "style": "均衡",
 "img": "img/blade/main-Ec.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "蒼龍神劍 2.0",
@@ -393,7 +428,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/DrSw2.webp",
-"n": 4
+"n": 4,
+"weight": "37.42g"
 },
 {
 "name": "輝耀龍騎士",
@@ -404,7 +440,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/LuDr.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "野牛豪勇",
@@ -415,7 +452,8 @@
 "rec": "maybe",
 "style": "耐久",
 "img": "img/blade/BsBr.webp",
-"n": 4
+"n": 4,
+"weight": "41g"
 },
 {
 "name": "狂怒",
@@ -426,7 +464,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/metal-Rg.webp",
-"n": 5
+"n": 5,
+"weight": ""
 },
 {
 "name": "魔像奇岩",
@@ -437,7 +476,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/blade/GlRc.webp",
-"n": 5
+"n": 5,
+"weight": "33.99g"
 },
 {
 "name": "加重 W",
@@ -448,7 +488,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/blade/over-W.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "武士魂斬",
@@ -459,7 +500,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/blade/SmCl.webp",
-"n": 4
+"n": 4,
+"weight": "35.93g"
 },
 {
 "name": "天國日輪",
@@ -470,7 +512,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/blade/HvRg.webp",
-"n": 4
+"n": 4,
+"weight": "37.39g"
 },
 {
 "name": "威能",
@@ -481,7 +524,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/blade/main-Mg.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "惡魔紅鐮 2.0",
@@ -492,7 +536,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/blade/HlSc2.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "衝擊龍神",
@@ -503,7 +548,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/ImDr.webp",
-"n": 5
+"n": 5,
+"weight": "39.03g"
 },
 {
 "name": "勇氣",
@@ -514,7 +560,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/main-Br.webp",
-"n": 5
+"n": 5,
+"weight": ""
 },
 {
 "name": "大蛇星叢",
@@ -525,7 +572,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/OrCl.webp",
-"n": 4
+"n": 4,
+"weight": "36.62g"
 },
 {
 "name": "惡魔紅鐮",
@@ -536,7 +584,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/blade/HlSc.webp",
-"n": 4
+"n": 4,
+"weight": "33.1g"
 },
 {
 "name": "巨鯨怒濤",
@@ -547,7 +596,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/blade/WhWv.webp",
-"n": 4
+"n": 4,
+"weight": "38g"
 },
 {
 "name": "鞭打",
@@ -558,7 +608,8 @@
 "rec": "maybe",
 "style": "耐久",
 "img": "img/blade/metal-Wh.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "騎士圓甲",
@@ -569,7 +620,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/blade/KnMl.webp",
-"n": 4
+"n": 4,
+"weight": "36.74g"
 },
 {
 "name": "守護 G",
@@ -580,7 +632,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/blade/over-G.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "紅浩克",
@@ -591,7 +644,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/Redh.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "裂甲",
@@ -602,7 +656,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/blade/metal-Tr.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "惡魔鎖鏈",
@@ -613,7 +668,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/blade/HlCh.webp",
-"n": 5
+"n": 5,
+"weight": "33.2g"
 },
 {
 "name": "蒼穹龍神",
@@ -624,7 +680,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/CbDr.webp",
-"n": 5
+"n": 5,
+"weight": "37.7g"
 },
 {
 "name": "伏特",
@@ -635,7 +692,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/main-Vl.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "閃焰",
@@ -646,7 +704,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/blade/main-Fr.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "鳳凰尾翼",
@@ -657,7 +716,8 @@
 "rec": "maybe",
 "style": "耐久",
 "img": "img/blade/PhRd.webp",
-"n": 4
+"n": 4,
+"weight": "34.7g"
 },
 {
 "name": "鮫鯊鋒鰭",
@@ -668,7 +728,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/ShEd.webp",
-"n": 5
+"n": 5,
+"weight": "34.55g"
 },
 {
 "name": "巨鱷碾碎",
@@ -679,7 +740,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/CrCr.webp",
-"n": 4
+"n": 4,
+"weight": "33.8g"
 },
 {
 "name": "幽冥",
@@ -690,7 +752,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/blade/main-Dr.webp",
-"n": 5
+"n": 5,
+"weight": ""
 },
 {
 "name": "九尾",
@@ -701,7 +764,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/main-Bs.webp",
-"n": 5
+"n": 5,
+"weight": ""
 },
 {
 "name": "蒼龍神劍",
@@ -712,7 +776,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/DrSw.webp",
-"n": 4
+"n": 4,
+"weight": "34.8g"
 },
 {
 "name": "獨角刺心",
@@ -723,7 +788,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/blade/UnSt.webp",
-"n": 5
+"n": 5,
+"weight": "33.48g"
 },
 {
 "name": "赫燃天鳳",
@@ -734,7 +800,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/blade/CrGr.webp",
-"n": 4
+"n": 4,
+"weight": "35.18g"
 },
 {
 "name": "魔導幻箭 2.0",
@@ -745,7 +812,8 @@
 "rec": "maybe",
 "style": "耐久",
 "img": "img/blade/WzAr2.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "猛毒",
@@ -756,7 +824,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/Veno.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "金剛王",
@@ -767,7 +836,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/Opal.webp",
-"n": 1
+"n": 1,
+"weight": "35.6g"
 },
 {
 "name": "獠牙",
@@ -778,7 +848,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/main-Fn.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "暴龍咆哮",
@@ -789,7 +860,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/blade/TyRr.webp",
-"n": 4
+"n": 4,
+"weight": "36.08g"
 },
 {
 "name": "魔導幻箭",
@@ -800,7 +872,8 @@
 "rec": "maybe",
 "style": "耐久",
 "img": "img/blade/WzAr.webp",
-"n": 4
+"n": 4,
+"weight": "32g"
 },
 {
 "name": "王蛇鞭尾",
@@ -811,7 +884,8 @@
 "rec": "maybe",
 "style": "耐久",
 "img": "img/blade/VpTl.webp",
-"n": 5
+"n": 5,
+"weight": "34.43g"
 },
 {
 "name": "三角強襲",
@@ -822,7 +896,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/blade/TrPr.webp",
-"n": 5
+"n": 5,
+"weight": "36.6g"
 },
 {
 "name": "至尊",
@@ -833,7 +908,8 @@
 "rec": "maybe",
 "style": "耐久",
 "img": "img/blade/main-Ar.webp",
-"n": 5
+"n": 5,
+"weight": ""
 },
 {
 "name": "烈焰",
@@ -844,7 +920,8 @@
 "rec": "maybe",
 "style": "耐久",
 "img": "img/blade/main-Fl.webp",
-"n": 5
+"n": 5,
+"weight": ""
 },
 {
 "name": "騎士重盾",
@@ -855,7 +932,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/KnSh.webp",
-"n": 4
+"n": 4,
+"weight": "32.3g"
 },
 {
 "name": "狩獵",
@@ -866,7 +944,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/blade/main-Hn.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "雄獅巔峰",
@@ -877,7 +956,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/LnCr.webp",
-"n": 4
+"n": 4,
+"weight": "34.69g"
 },
 {
 "name": "蒼龍利刃",
@@ -888,7 +968,8 @@
 "rec": "no",
 "style": "攻擊",
 "img": "img/blade/DrDg.webp",
-"n": 5
+"n": 5,
+"weight": "35.2g"
 },
 {
 "name": "幽靈元魂",
@@ -899,7 +980,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/blade/GhCr.webp",
-"n": 5
+"n": 5,
+"weight": "26.67g"
 },
 {
 "name": "雄獅獵爪",
@@ -910,7 +992,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/LnCl.webp",
-"n": 5
+"n": 5,
+"weight": "31.37g"
 },
 {
 "name": "飛龍旋翼",
@@ -921,7 +1004,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/blade/WyGl.webp",
-"n": 5
+"n": 5,
+"weight": "32g"
 },
 {
 "name": "皓戰猛虎",
@@ -932,7 +1016,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/WsTg.webp",
-"n": 5
+"n": 5,
+"weight": "34.67g"
 },
 {
 "name": "暴風巨神",
@@ -943,7 +1028,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/S2.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "翼龍神翼",
@@ -954,7 +1040,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/blade/PtSw.webp",
-"n": 4
+"n": 4,
+"weight": "34.53g"
 },
 {
 "name": "美國隊長",
@@ -965,7 +1052,8 @@
 "rec": "no",
 "style": "攻擊",
 "img": "img/blade/Capt.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "薩諾斯",
@@ -976,7 +1064,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/Than.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "鋼鐵人",
@@ -987,7 +1076,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/Iron.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "蜘蛛人",
@@ -998,7 +1088,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/blade/Spid.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "路克天行者",
@@ -1009,7 +1100,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/Luke.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "密卡登",
@@ -1020,7 +1112,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/Mega.webp",
-"n": 1
+"n": 1,
+"weight": "31.5g"
 },
 {
 "name": "柯博文",
@@ -1031,7 +1124,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/Opme.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "風神翼龍",
@@ -1042,7 +1136,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/Qtzl.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "惡魔戰鎚",
@@ -1053,7 +1148,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/HlHm.webp",
-"n": 4
+"n": 4,
+"weight": "33.2g"
 },
 {
 "name": "猛獁獠牙",
@@ -1064,7 +1160,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/MmTs.webp",
-"n": 4
+"n": 4,
+"weight": "32.56g"
 },
 {
 "name": "鳳凰翔羽",
@@ -1075,7 +1172,8 @@
 "rec": "no",
 "style": "攻擊",
 "img": "img/blade/PhFt.webp",
-"n": 4
+"n": 4,
+"weight": "33.45g"
 },
 {
 "name": "騎士長槍",
@@ -1086,7 +1184,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/KnLn.webp",
-"n": 4
+"n": 4,
+"weight": "32.9g"
 },
 {
 "name": "玄冥戰甲",
@@ -1097,7 +1196,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/BlSh.webp",
-"n": 4
+"n": 4,
+"weight": "32.55g"
 },
 {
 "name": "戰羊阻截",
@@ -1108,7 +1208,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/GtTc.webp",
-"n": 4
+"n": 4,
+"weight": "31.6g"
 },
 {
 "name": "獵魂",
@@ -1119,7 +1220,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/main-Rp.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "忍者闇影",
@@ -1130,7 +1232,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/ShSh.webp",
-"n": 4
+"n": 4,
+"weight": "28.4g"
 },
 {
 "name": "三角龍刺",
@@ -1141,7 +1244,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/TrSp.webp",
-"n": 3
+"n": 3,
+"weight": "29.8g"
 },
 {
 "name": "暴風天馬",
@@ -1152,7 +1256,8 @@
 "rec": "no",
 "style": "攻擊",
 "img": "img/blade/StPg.webp",
-"n": 3
+"n": 3,
+"weight": "30.9g"
 },
 {
 "name": "鮫鯊撕裂",
@@ -1163,7 +1268,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/blade/ShGl.webp",
-"n": 5
+"n": 5,
+"weight": "29.98g"
 },
 {
 "name": "幻神護甲",
@@ -1174,7 +1280,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/SpCw.webp",
-"n": 5
+"n": 5,
+"weight": "32.6g"
 },
 {
 "name": "護城龍神",
@@ -1185,7 +1292,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/ShDr.webp",
-"n": 4
+"n": 4,
+"weight": "32.46g"
 },
 {
 "name": "武士鋼刃",
@@ -1196,7 +1304,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/SmSt.webp",
-"n": 4
+"n": 4,
+"weight": "31.5g"
 },
 {
 "name": "忍者刺刀",
@@ -1207,7 +1316,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/ShKn.webp",
-"n": 5
+"n": 5,
+"weight": "31g"
 },
 {
 "name": "戰犀號角",
@@ -1218,7 +1328,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/RhHr.webp",
-"n": 5
+"n": 5,
+"weight": "32.93g"
 },
 {
 "name": "悍熊猛爪",
@@ -1229,7 +1340,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/BrSc.webp",
-"n": 5
+"n": 5,
+"weight": "29.9g"
 },
 {
 "name": "終極蜘蛛人",
@@ -1240,7 +1352,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/blade/Mile.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "綠惡魔",
@@ -1251,7 +1364,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/blade/Gree.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "歐比王肯諾比",
@@ -1262,7 +1376,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/Obiw.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "葛里維斯將軍",
@@ -1273,7 +1388,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/Gene.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "丘巴卡",
@@ -1284,7 +1400,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/blade/Chew.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "風暴兵",
@@ -1295,7 +1412,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/Stor.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "達斯維達",
@@ -1306,7 +1424,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/Dart.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "星區長吉迪恩",
@@ -1317,7 +1436,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/Moff.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "曼達洛人",
@@ -1328,7 +1448,8 @@
 "rec": "no",
 "style": "均衡",
 "img": "img/blade/Mand.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "天王星",
@@ -1339,7 +1460,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/blade/Star.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "滄龍",
@@ -1350,7 +1472,8 @@
 "rec": "no",
 "style": "防禦",
 "img": "img/blade/Mosa.webp",
-"n": 1
+"n": 1,
+"weight": "29.9g"
 },
 {
 "name": "1-60",
@@ -1361,7 +1484,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/1-60.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "7-60",
@@ -1372,7 +1496,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/7-60.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "9-60",
@@ -1383,7 +1508,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/9-60.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "1-50",
@@ -1394,7 +1520,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/1-50.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "1-70",
@@ -1405,7 +1532,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/1-70.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "3-60",
@@ -1416,7 +1544,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/3-60.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "7-70",
@@ -1427,7 +1556,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/7-70.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "9-70",
@@ -1438,7 +1568,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/9-70.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "3-70",
@@ -1449,7 +1580,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/3-70.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "5-50",
@@ -1460,7 +1592,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/5-50.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "6-60",
@@ -1471,7 +1604,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/6-60.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "M-65",
@@ -1482,7 +1616,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/M-65.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "1-80",
@@ -1493,7 +1628,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/1-80.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "4-50",
@@ -1504,7 +1640,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/4-50.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "4-55",
@@ -1515,7 +1652,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/4-55.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "4-60",
@@ -1526,7 +1664,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/4-60.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "5-60",
@@ -1537,7 +1676,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/5-60.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "5-70",
@@ -1548,7 +1688,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/5-70.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "6-70",
@@ -1559,7 +1700,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/6-70.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "7-55",
@@ -1570,7 +1712,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/ratchet/7-55.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "0-70",
@@ -1581,7 +1724,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/ratchet/0-70.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "4-70",
@@ -1592,7 +1736,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/ratchet/4-70.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "8-70",
@@ -1603,7 +1748,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/ratchet/8-70.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "8-80",
@@ -1614,7 +1760,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/ratchet/8-80.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "9-65",
@@ -1625,7 +1772,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/ratchet/9-65.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "0-60",
@@ -1636,7 +1784,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/ratchet/0-60.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "7-80",
@@ -1647,7 +1796,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/ratchet/7-80.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "9-80",
@@ -1658,7 +1808,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/ratchet/9-80.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "M-85",
@@ -1669,7 +1820,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/ratchet/M-85.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "3-80",
@@ -1680,7 +1832,8 @@
 "rec": "no",
 "style": "",
 "img": "img/ratchet/3-80.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "0-80",
@@ -1691,7 +1844,8 @@
 "rec": "no",
 "style": "",
 "img": "img/ratchet/0-80.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "2-60",
@@ -1702,7 +1856,8 @@
 "rec": "no",
 "style": "",
 "img": "img/ratchet/2-60.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "5-80",
@@ -1713,7 +1868,8 @@
 "rec": "no",
 "style": "",
 "img": "img/ratchet/5-80.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "6-80",
@@ -1724,7 +1880,8 @@
 "rec": "no",
 "style": "",
 "img": "img/ratchet/6-80.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "2-70",
@@ -1735,7 +1892,8 @@
 "rec": "no",
 "style": "",
 "img": "img/ratchet/2-70.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "3-85",
@@ -1746,7 +1904,8 @@
 "rec": "no",
 "style": "",
 "img": "img/ratchet/3-85.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "4-80",
@@ -1757,7 +1916,8 @@
 "rec": "no",
 "style": "",
 "img": "img/ratchet/4-80.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "2-80",
@@ -1768,7 +1928,8 @@
 "rec": "no",
 "style": "",
 "img": "img/ratchet/2-80.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "H",
@@ -1779,7 +1940,8 @@
 "rec": "yes",
 "style": "防禦",
 "img": "img/assist/assist-H.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "W",
@@ -1790,7 +1952,8 @@
 "rec": "yes",
 "style": "耐久",
 "img": "img/assist/assist-W.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "G",
@@ -1801,7 +1964,8 @@
 "rec": "yes",
 "style": "攻擊",
 "img": "img/assist/assist-G.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "F",
@@ -1812,7 +1976,8 @@
 "rec": "yes",
 "style": "耐久",
 "img": "img/assist/assist-F.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "J",
@@ -1823,7 +1988,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/assist/assist-J.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "K",
@@ -1834,7 +2000,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/assist/assist-K.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "Q",
@@ -1845,7 +2012,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/assist/assist-Q.webp",
-"n": 2
+"n": 2,
+"weight": ""
 },
 {
 "name": "Z",
@@ -1856,7 +2024,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/assist/assist-Z.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "B",
@@ -1867,7 +2036,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/assist/assist-B.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "D",
@@ -1878,7 +2048,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/assist/assist-D.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "E",
@@ -1889,7 +2060,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/assist/assist-E.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "S",
@@ -1900,7 +2072,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/assist/assist-S.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "T",
@@ -1911,7 +2084,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/assist/assist-T.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "V",
@@ -1922,7 +2096,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/assist/assist-V.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "M",
@@ -1933,7 +2108,8 @@
 "rec": "maybe",
 "style": "防禦",
 "img": "img/assist/assist-M.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "O",
@@ -1944,7 +2120,8 @@
 "rec": "maybe",
 "style": "均衡",
 "img": "img/assist/assist-O.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "A",
@@ -1955,7 +2132,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/assist/assist-A.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "C",
@@ -1966,7 +2144,8 @@
 "rec": "maybe",
 "style": "攻擊",
 "img": "img/assist/assist-C.webp",
-"n": 3
+"n": 3,
+"weight": ""
 },
 {
 "name": "R",
@@ -1977,7 +2156,8 @@
 "rec": "no",
 "style": "耐久",
 "img": "img/assist/assist-R.webp",
-"n": 4
+"n": 4,
+"weight": ""
 },
 {
 "name": "FB",
@@ -1988,7 +2168,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/FB.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "H",
@@ -1999,7 +2180,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/H.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "K",
@@ -2010,7 +2192,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/K.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "LR",
@@ -2021,7 +2204,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/LR.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "R",
@@ -2032,7 +2216,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/R.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "B",
@@ -2043,7 +2228,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/B.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "E",
@@ -2054,7 +2240,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/E.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "J",
@@ -2065,7 +2252,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/J.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "L",
@@ -2076,7 +2264,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/L.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "LO",
@@ -2087,7 +2276,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/LO.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "Nr",
@@ -2098,7 +2288,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/Nr.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "UN",
@@ -2109,7 +2300,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/UN.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "W",
@@ -2120,7 +2312,8 @@
 "rec": "yes",
 "style": "",
 "img": "img/bit/W.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "FF",
@@ -2131,7 +2324,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/FF.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "HT",
@@ -2142,7 +2336,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/HT.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "I",
@@ -2153,7 +2348,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/I.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "O",
@@ -2164,7 +2360,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/O.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "P",
@@ -2175,7 +2372,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/P.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "T",
@@ -2186,7 +2384,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/T.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "UF",
@@ -2197,7 +2396,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/UF.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "D",
@@ -2208,7 +2408,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/D.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "F",
@@ -2219,7 +2420,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/F.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "G",
@@ -2230,7 +2432,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/G.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "GR",
@@ -2241,7 +2444,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/GR.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "HN",
@@ -2252,7 +2456,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/HN.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "LF",
@@ -2263,7 +2468,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/LF.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "Op",
@@ -2274,7 +2480,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/Op.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "RA",
@@ -2285,7 +2492,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/RA.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "TK",
@@ -2296,7 +2504,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/TK.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "U",
@@ -2307,7 +2516,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/U.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "Y",
@@ -2318,7 +2528,8 @@
 "rec": "maybe",
 "style": "",
 "img": "img/bit/Y.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "A",
@@ -2329,7 +2540,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/A.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "BS",
@@ -2340,7 +2552,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/BS.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "C",
@@ -2351,7 +2564,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/C.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "DB",
@@ -2362,7 +2576,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/DB.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "GF",
@@ -2373,7 +2588,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/GF.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "GN",
@@ -2384,7 +2600,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/GN.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "GP",
@@ -2395,7 +2612,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/GP.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "GU",
@@ -2406,7 +2624,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/GU.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "LC",
@@ -2417,7 +2636,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/LC.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "M",
@@ -2428,7 +2648,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/M.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "N",
@@ -2439,7 +2660,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/N.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "Q",
@@ -2450,7 +2672,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/Q.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "S",
@@ -2461,7 +2684,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/S.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "TP",
@@ -2472,7 +2696,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/TP.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "Tr",
@@ -2483,7 +2708,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/Tr.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "V",
@@ -2494,7 +2720,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/V.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "WB",
@@ -2505,7 +2732,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/WB.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "WW",
@@ -2516,7 +2744,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/WW.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "Z",
@@ -2527,7 +2756,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/Z.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "DS",
@@ -2538,7 +2768,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/DS.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "GB",
@@ -2549,7 +2780,8 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/GB.webp",
-"n": 1
+"n": 1,
+"weight": ""
 },
 {
 "name": "MN",
@@ -2560,6 +2792,7 @@
 "rec": "no",
 "style": "",
 "img": "img/bit/MN.webp",
-"n": 1
+"n": 1,
+"weight": ""
 }
 ]

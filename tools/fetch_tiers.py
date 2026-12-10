@@ -1,9 +1,9 @@
 """Download tier lists from beybladehub.app and save every rated part as rows.
 
-Each row: list id, tier label (T0, T0.5 ...), caption, image path, type, image alt name.
+Each row: list id, tier label (T0, T0.5 ...), caption, image path, type, image alt name, weight.
 Output: data/raw_tiers.tsv
 """
-import sys, os, urllib.request
+import sys, os, re, urllib.request
 from html.parser import HTMLParser
 
 LISTS = {
@@ -56,7 +56,10 @@ class P(HTMLParser):
             if self.depth == 0:
                 t = self.item["texts"]
                 typ = next((x for x in t if x in TYPES), "")
-                self.rows.append((self.tier, t[0] if t else "", self.item["img"], typ, self.item["alt"]))
+                # the page writes the weight as "43.57" and "g" with a comment between, so join the pieces first
+                m = re.search(r"(\d+(?:\.\d+)?)\n?g\b", "\n".join(t))
+                weight = m.group(1) + "g" if m else ""
+                self.rows.append((self.tier, t[0] if t else "", self.item["img"], typ, self.item["alt"], weight))
                 self.item = None
 
     def handle_data(self, data):

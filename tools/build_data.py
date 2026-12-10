@@ -69,7 +69,8 @@ def main():
     best = defaultdict(dict)          # (kind,key) -> {list: score}
     info = {}                         # (kind,key) -> dict
     styles = defaultdict(Counter)
-    for lid, tier, cap, img, typ, alt in rows:
+    weights = {}                      # (kind,key) -> weight text such as "35.37g"
+    for lid, tier, cap, img, typ, alt, *rest in rows:
         if not img or not tier.startswith("T"):
             continue
         kind, key = key_of(img)
@@ -77,6 +78,8 @@ def main():
             continue
         score = round(float(tier[1:]) * 2)
         k = (kind, key)
+        if rest and rest[0] and not img.startswith("blades-color"):
+            weights[k] = rest[0]
         best[k][lid] = min(score, best[k].get(lid, 99))
         if typ:
             styles[k][STYLE.get(typ, "")] += 1
@@ -111,7 +114,7 @@ def main():
         rec = "yes" if idx <= 1 else ("maybe" if idx <= 3 else "no")
         parts.append({"name": name, "code": code, "kind": kind, "sub": sub, "tier": tier, "rec": rec,
                       "style": style, "img": f"img/{kind}/{key}.webp", "src": i["img"], "n": len(per),
-                      "avg": round(avg, 2)})
+                      "weight": weights.get((kind, key), ""), "avg": round(avg, 2)})
 
     # fetch photos
     for p in parts:
