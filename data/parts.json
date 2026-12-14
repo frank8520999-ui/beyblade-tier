@@ -780,6 +780,18 @@
 "weight": "34.8g"
 },
 {
+"name": "魔導幻箭",
+"code": "BX-03",
+"kind": "blade",
+"sub": "",
+"tier": "B",
+"rec": "maybe",
+"style": "耐久",
+"img": "img/blade/WzAr.webp",
+"n": 4,
+"weight": "32g"
+},
+{
 "name": "獨角刺心",
 "code": "BX-26",
 "kind": "blade",
@@ -862,18 +874,6 @@
 "img": "img/blade/TyRr.webp",
 "n": 4,
 "weight": "36.08g"
-},
-{
-"name": "魔導幻箭",
-"code": "BX-03",
-"kind": "blade",
-"sub": "",
-"tier": "B",
-"rec": "maybe",
-"style": "耐久",
-"img": "img/blade/WzAr.webp",
-"n": 4,
-"weight": "32g"
 },
 {
 "name": "王蛇鞭尾",
