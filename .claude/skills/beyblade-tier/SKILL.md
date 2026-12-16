@@ -37,6 +37,7 @@ description: 「陀螺零件天梯」戰鬥陀螺 X 排行榜與配裝網站的�
 | data/products.js | 177 個產品的零件組成、建議售價、照片位置 | tools/fetch_products.py |
 | img/bey.webp | 所有陀螺實物照併成的一張大圖（128px 一格、每列 18 格） | tools/fetch_products.py |
 | data/names.js | 軸心、輔助戰刃字母代號的英文全名（74 個） | tools/fetch_names.py |
+| data/weights.js | 每個零件的平均重量、偏重門檻、實測範圍（241 個；偏重＝平均＋0.3g，10g 以下零件＋0.1g；來源：kyoganken.sakura.ne.jp） | tools/fetch_weights.py（日文名對照表寫在程式裡，新零件要手動加） |
 | data/updated.js | 首頁的「資料更新時間」 | tools/stamp.py（資料有變才寫） |
 
 資料都來自 beybladehub.app 的公開頁面（伺服器端產生的 HTML，可直接用 Python 抓）。
@@ -48,6 +49,7 @@ PYTHONIOENCODING=utf-8 python -I tools/build_data.py "$(pwd -W)"
 PYTHONIOENCODING=utf-8 python -I tools/fetch_combos.py "$(pwd -W)"
 PYTHONIOENCODING=utf-8 python -I tools/fetch_products.py "$(pwd -W)" "<新的空暫存資料夾>"
 PYTHONIOENCODING=utf-8 python -I tools/fetch_names.py "$(pwd -W)"
+PYTHONIOENCODING=utf-8 python -I tools/fetch_weights.py
 PYTHONIOENCODING=utf-8 python -I tools/stamp.py "$(pwd -W)"
 ```
 

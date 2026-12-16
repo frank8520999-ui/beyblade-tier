@@ -7,7 +7,7 @@ so a run that finds nothing new keeps the old time.
 import sys, os, time, subprocess
 
 ROOT = sys.argv[1]
-WATCH = ["data/parts.js", "data/combos.js", "data/products.js", "data/names.js", "img"]
+WATCH = ["data/parts.js", "data/combos.js", "data/products.js", "data/names.js", "data/weights.js", "img"]
 changed = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "--"] + WATCH,
                          capture_output=True, text=True, check=True).stdout.strip()
 if changed:

@@ -15,6 +15,7 @@
 python tools/fetch_tiers.py data/raw_tiers.tsv
 python tools/build_data.py .
 python tools/fetch_combos.py .
+python tools/fetch_weights.py
 python tools/fetch_products.py . <一個新的空資料夾>
 ```
 

@@ -191,6 +191,8 @@ h1 b{font-family:"Chakra Petch",sans-serif;color:var(--yel);font-weight:700}
 .imgacts{display:flex;flex-wrap:wrap;gap:8px}
 .imgacts .btn{height:40px;font-size:14px}
 input[type=file]{display:none}
+.wt{display:block;font-size:11px;line-height:1.35;color:var(--soft);white-space:nowrap}
+.wt b{display:block;color:var(--ink)}
 .nm{font-weight:700;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cd{font:600 13px "Chakra Petch","Noto Sans TC",sans-serif;color:var(--soft);display:flex;gap:6px;align-items:center;white-space:nowrap;overflow:hidden}
 .dot{width:9px;height:9px;border-radius:50%;flex:none}
@@ -354,7 +356,7 @@ body:not(.editing) .chipb{cursor:pointer}
   <span>等級綜合多份玩家天梯表平均整理（2026 年 12 月），想改成自己的看法請按排行榜上的「編輯排行」，修改只存在這台裝置的瀏覽器。</span>
 </div>
 <!-- shown on the public copy only (e.g. GitHub Pages); the private claude.ai copy has window.claude and keeps it hidden -->
-<footer class="credit" id="credit" hidden>資料與圖片整理自 <a href="https://beybladehub.app">BeybladeHub</a> 及阿土、維辰孔丘等玩家天梯表；戰鬥陀螺 X 為 TAKARA TOMY 商標，圖片版權屬原權利人。</footer>
+<footer class="credit" id="credit" hidden>資料與圖片整理自 <a href="https://beybladehub.app">BeybladeHub</a> 及阿土、維辰孔丘等玩家天梯表；零件重量取自 <a href="https://kyoganken.sakura.ne.jp/beyx/weight1.htm">競技玩具研究所</a> 的實測；戰鬥陀螺 X 為 TAKARA TOMY 商標，圖片版權屬原權利人。</footer>
 
 <dialog id="dlg">
   <div class="dh" id="dlgT">編輯零件</div>
@@ -427,6 +429,7 @@ body:not(.editing) .chipb{cursor:pointer}
 
 <script src="data/parts.js"></script>
 <script src="data/names.js"></script>
+<script src="data/weights.js"></script>
 <script src="data/updated.js"></script>
 <script src="data/combos.js"></script>
 <script src="data/products.js"></script>
@@ -488,9 +491,12 @@ function renderHome(){
 const subOk=p=>F.sub==="all"||(F.sub===""?!p.sub:("cx:"+p.sub)===F.sub);
 const match=p=>(F.rec==="all"||p.rec===F.rec)&&(F.kind!=="blade"||(subOk(p)&&(F.style==="all"||p.style===F.style)))&&(!F.q||norm(p.name+" "+p.code).includes(F.q)||norm(p.code).includes(F.q)||norm(p.name).includes(F.q)||norm(p.sub).includes(F.q));
 const korder=Object.keys(KINDS);
-const chip=p=>{const k=KINDS[p.kind]||KINDS.blade,r=RECS[p.rec]||RECS.maybe;const sub=[unrated(p)?"未評級":"",p.code,p.sub,p.kind==="blade"?p.style:k[0]].filter(Boolean).join(" · ");
+// average and "heavy from" weight of a part (data/weights.js, keyed by photo key)
+const weightOf=p=>(window.WEIGHTS||{})[prodKeyOf(p)];
+const grams=n=>n.toFixed(1)+"g";
+const chip=p=>{const w=weightOf(p);const wl=w?`<span class="wt">均 ${grams(w.avg)}<b>重 ${grams(w.heavy)}↑</b></span>`:"";const k=KINDS[p.kind]||KINDS.blade,r=RECS[p.rec]||RECS.maybe;const sub=[unrated(p)?"未評級":"",p.code,p.sub,p.kind==="blade"?p.style:k[0]].filter(Boolean).join(" · ");
 const ico=p.img?`<span class="ico pic"><img src="${esc(p.img)}" alt="" loading="lazy" draggable="false"></span>`:`<span class="ico" style="background:${k[2]}">${esc(k[1][0])}</span>`;
-return `<button type="button" class="chipb" draggable="${editMode}" data-id="${p.id}" title="${esc(p.name)}">${ico}<span class="nm">${esc(p.name)}</span><span class="cd"><span class="dot" style="background:${r[1]}" aria-label="${r[0]}"></span>${esc(sub)}</span></button>`};
+return `<button type="button" class="chipb" draggable="${editMode}" data-id="${p.id}" title="${esc(p.name)}">${ico}<span class="nm">${esc(p.name)}</span><span class="cd"><span class="dot" style="background:${r[1]}" aria-label="${r[0]}"></span>${esc(sub)}</span>${wl}</button>`};
 let editMode=false;
 function render(){
   $("add").hidden=$("undo").hidden=$("io").hidden=!editMode;
@@ -501,7 +507,7 @@ function render(){
   document.querySelector(".top").classList.toggle("home-top",home||mine);
   if(mine){$("ttl").textContent="我的陀螺";$("tag").textContent="勾選你有的零件，系統告訴你怎麼配出比賽主流配置";document.title="我的陀螺｜陀螺零件天梯";renderMine();return}
   if(home){$("ttl").innerHTML='陀螺零件天梯 <b>X</b>';$("tag").textContent="戰刃、固鎖、輔助戰刃、軸心，四個部位各自排名";document.title="陀螺零件天梯";renderHome();return}
-  $("ttl").textContent=KINDS[F.kind][0]+"排行榜";$("tag").textContent=editMode?"拖曳零件換等級，點零件看詳細資料":"點零件看詳細資料";document.title=KINDS[F.kind][0]+"排行榜｜陀螺零件天梯";
+  $("ttl").textContent=KINDS[F.kind][0]+"排行榜";$("tag").textContent=(editMode?"拖曳零件換等級，點零件看詳細資料":"點零件看詳細資料")+"。均＝平均重量，重＝秤到這個數字以上算偏重";document.title=KINDS[F.kind][0]+"排行榜｜陀螺零件天梯";
   $("others").innerHTML="其他部位："+TABORDER.filter(k=>k!==F.kind).map(k=>`<a href="#${k}">${KINDS[k][0]}</a>`).join("");
   const hits=parts.filter(match);
   $("fb").hidden=$("fs").hidden=F.kind!=="blade";
@@ -965,7 +971,9 @@ function openInfo(p){
   if(p.style)rows.push(["類型",p.style]);
   const codes=[...new Set(found.map(x=>x.pr.code))];
   if(codes.length||p.code)rows.push(["來源產品",codes.length?codes.slice(0,4).join("、")+(codes.length>4?` 等 ${codes.length} 個`:""):p.code]);
-  if(base&&base.weight)rows.push(["重量",base.weight]);
+  const w=weightOf(p);
+  if(w)rows.push(["平均重量",grams(w.avg)],["偏重（達到就算重）",grams(w.heavy)+" 以上"],["實測範圍",(w.min===w.max?grams(w.min):`${grams(w.min)}～${grams(w.max)}`)+`（量了 ${w.n} 顆）`]);
+  else if(base&&base.weight)rows.push(["重量（僅單一數值）",base.weight]);
   // original set-up: the first normal product that holds this part together with other parts
   const orig=found.find(x=>x.b.parts.length>1);
   let origHtml="";
