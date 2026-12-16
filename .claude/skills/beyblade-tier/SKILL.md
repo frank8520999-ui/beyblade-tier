@@ -40,6 +40,8 @@ description: 「陀螺零件天梯」戰鬥陀螺 X 排行榜與配裝網站的�
 | data/weights.js | 每個零件的平均重量、偏重門檻、實測範圍（241 個；偏重＝平均＋0.3g，10g 以下零件＋0.1g；來源：kyoganken.sakura.ne.jp） | tools/fetch_weights.py（日文名對照表寫在程式裡，新零件要手動加） |
 | data/updated.js | 首頁的「資料更新時間」 | tools/stamp.py（資料有變才寫） |
 
+注意：每週排程目前**沒有**跑 fetch_weights.py，重量要手動更新（跑完再跑 stamp.py、發布 data/weights.js）。
+
 資料都來自 beybladehub.app 的公開頁面（伺服器端產生的 HTML，可直接用 Python 抓）。
 更新：在專案資料夾（Git Bash），依序執行
 
